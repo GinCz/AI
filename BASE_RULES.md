@@ -107,8 +107,13 @@
     5. **Pure 1-Click Copyable Raw Output:** The output must be 100% clean, pure plain text ready for immediate copy-pasting into any plain text editor, terminal, or messenger without requiring manual cleanup of formatting artifacts. Instant deterministic understanding from the very first request without requiring explanations.
 
 ### 1️⃣5️⃣ RULE 15: STRICT VERSION INCREMENT ON EVERY CHANGE & MEGA DESKTOP DELIVERY
-* **Every change produces a new version:** Any bugfix, enhancement, layout tweak, or code change in application source files or installer scripts (`.cmd`, `.bat`, `.exe`) MUST increment the version (`v035` ➔ `v036`). In-place release overwriting is strictly prohibited.
-* **Canonical Installer Naming Standard:** All installer releases follow strictly: `<ProjectName>_vXXX` (e.g. `GIN-Agent_Windows_v025.cmd`, `GIN-NetScan_v036_Setup.exe`).
+* **Every change produces a new version:** Any bugfix, enhancement, layout tweak, or code change in application source files or installer scripts (`.cmd`, `.bat`, `.exe`, `.apk`) MUST increment the version (`v035` ➔ `v036`). In-place release overwriting is strictly prohibited.
+* **Canonical Installer Naming Standard:** All installer releases follow strictly: `<ProjectName>_vXXX` (e.g. `GIN-Agent_Windows_v025.cmd`, `GIN-NetScan_v036_Setup.exe`, `GIN-Family-Guard_Parent_v003.apk`).
+* **Android APK Master Standard:**
+  1. Every Android app lives in `Secret_Privat/Android/<ProjectName>/` with full sources, build script `build_deploy.sh`, and release `<ProjectName>_vXXX.apk`.
+  2. Every Android UI must feature a bottom signature: `VladiMIR+AI ||| vXXX`, clickable to trigger auto-updates.
+  3. Dual V1/V2 signature (`--v1-signing-enabled true --v2-signing-enabled true`), `zipalign -v 4`, strip of debug metadata (`version-control-info.textproto`, `META-INF/com/*`), and clean manifest (`allowBackup="false"`, `debuggable="false"`, explicit `exported`) ensuring zero warnings on Android 5.0 to 16+.
+  4. Retain strictly 2 latest versions across Samba (`\\s.gincz.com\user\APK`), MEGA WIN-FLASH (`/MEGA/WIN-FLASH/ANDROID/GIN_APK/`), and deliver latest version to Desktop (`/MEGA/DOCS/desktop/`).
 * **Mandatory Delivery to Desktop via MEGA:** Every newly built or modified Windows installer or executable MUST be delivered directly to Vladimir's computer desktop via the MEGA cloud sync directory (`/MEGA/DOCS/desktop/<FileName>` -> `D:\MEGA\DOCS\desktop\<FileName>`). Previous obsolete versions on the desktop must be rotated/purged so that strictly 1 active latest version remains.
 * **Metadata & Commit Synchronization:** Synchronize version numbers across source metadata, filenames, `CHANGELOG.md`, `README.md`, `WORKLOG.md`, and commit messages. Retain strictly the 2 latest versions in deployment mirrors.
 

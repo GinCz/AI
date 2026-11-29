@@ -209,6 +209,20 @@
 * Categorical ban on saving to standard Windows desktop or Server_222 network shares (`/storage/soft/`).
 * Source code remains strictly in `Secret_Privat`; public repos receive only English `README.md` and release installers.
 
+### 5️⃣.1 ANDROID APPS MASTER STANDARD: REPO ISOLATION, BOTTOM SIGNATURE, ZERO-WARNING DUAL SIGNING & DELIVERY
+* **Dedicated Private Repo Folder:** Every Android APK project MUST reside in its own dedicated directory inside the private repository: `Secret_Privat/Android/<ProjectName>/`. Loose or scattered APK source files are strictly forbidden. The folder must contain full source code, build scripts (`build_deploy.sh`), and the latest downloadable release APK with the version in the filename: `<ProjectName>_vXXX.apk`.
+* **Mandatory Clickable Bottom Signature & Auto-Update:** In the UI of EVERY Android app, at the very bottom of the screen (footer / settings / dashboard), ALWAYS place the signature: `VladiMIR+AI ||| vXXX` (e.g. `VladiMIR+AI ||| v003`). Clicking this signature (`setOnClickListener`) MUST trigger an app update check (checking `version.json` and initiating download/install).
+* **100% Android 5.0 to 16+ Trust (Zero Play Protect / Virus Warnings):**
+  - **Dual V1 + V2 Signing:** Always sign with `vladimir_ai_release.keystore` using both `--v1-signing-enabled true` (for Android 5.0–6.0) and `--v2-signing-enabled true` (for Android 7.0–16.0). Modes v3/v4 disabled to prevent key rotation conflicts.
+  - **Clean Metadata Strip:** Before alignment, strip compiler debug bloat that triggers antivirus heuristics: `zip -d <apk> "META-INF/version-control-info.textproto" "META-INF/com/*" "META-INF/com/android/build/gradle/*"`.
+  - **Byte Alignment:** Mandatory `zipalign -f -v 4 <apk> <aligned_apk>` prior to signing.
+  - **Clean AndroidManifest:** `android:allowBackup="false"`, `android:debuggable="false"`, and explicit `android:exported="true|false"` on all components.
+* **Mandatory Delivery & 2-Version Retention:** Deliver every newly built Android APK to:
+  1. Desktop in MEGA: `/MEGA/DOCS/desktop/<ProjectName>_vXXX.apk` (maps to `D:\MEGA\DOCS\desktop\`, rotating older versions so strictly 1 active latest remains on desktop);
+  2. Samba: `\\s.gincz.com\user\APK` (`/storage/user/APK/` on DE-222);
+  3. MEGA WIN-FLASH: `/MEGA/WIN-FLASH/ANDROID/GIN_APK/` and local mirror `/storage/soft/WIN-FLASH/ANDROID/GIN_APK/`.
+  4. Retain strictly 2 latest versions across mirrors. Run `sync_apks.py` automatically.
+
 ### 6️⃣ COMPLETION SOUND NOTIFICATION (WINDOWS & SERVERS)
 * **Windows Environment (Local PC):**
   Upon 100% completion of a user task and when exactly 0 background tasks remain, trigger the chime sound in Windows:
