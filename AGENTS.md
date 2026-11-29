@@ -151,12 +151,16 @@
 
 
 
-### 2️⃣1️⃣ RULE 21: ZERO-LEAK MANDATE FOR MASTER NODES & PRIVATE ASSETS
+### 2️⃣1️⃣ RULE 21: ZERO-LEAK MANDATE & IRONCLAD TWO-BLOCK PROTOCOL (GIN-VPN & HAPP)
 * **Categorical Ban on Exposing Master Servers & Personal Domains in Public Subscriptions:**
   - Master nodes `212.109.223.109` (RU-109 / FirstVDS) and `152.53.182.222` (DE-222 / NetCup) are PRIVATE core infrastructure. They MUST NEVER appear as public subscription mirrors, in user instructions, or in message headers.
   - Personal domains (`*.gincz.com`, `prodvig-saita.ru` and private subdomains) must NEVER be exposed as public subscription endpoints.
   - Public subscription feeds for GIN-VPN / HAPP MUST strictly use ONLY the 7 dedicated, isolated public mirrors: Secret GitHub Gist, Russian Triad disposable nodes (`195.158.255.208`, `31.59.126.191`), GitHub Raw, and jsDelivr/Fastly/GCore Open CDNs.
-  - In user-facing messages, all links for GIN-VPN and HAPP must be wrapped in code blocks (copy boxes) without leaking master IPs.
+* **Mandatory Two-Block Output with Telegram Code-Box Formatting:**
+  Whenever subscription links are updated or provided, the agent MUST output strictly two independent blocks:
+  - **Block 1 (for GIN-VPN client):** EU ➔ USA ➔ RU. Under each region, ALL 7 mirror links MUST be grouped inside ONE single code block (``` ... ```) so that pressing "Копировать" in Telegram copies the entire 7-mirror pool of that region in one single click.
+  - **Block 2 (for iOS HAPP):** Setup instructions ➔ EU ➔ USA ➔ RU. Each regional link is in its OWN individual code block (``` ... ```) so iPhone users copy exactly one link per region.
+  - **Dynamic Anchor Dating:** All URLs in both blocks MUST end with current month and year (`#GIN-VPN-EU_MM.YYYY`, `#GIN-VPN-USA_MM.YYYY`, `#GIN-VPN-RU_MM.YYYY`) to eliminate app cache collisions. Detailed specification: `Secret_Privat/VPN/GIN-ProxyHub/RULES.md`.
 
 ---
 
