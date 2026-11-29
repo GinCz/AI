@@ -8483,3 +8483,33 @@ etkvm) для виртуализации KVM/OCI.
   5. Обновлен движок `sync_apks.py` для ротации старых APK на рабочем столе с сохранением строго одного актуального релиза.
   6. Все изменения закоммичены и запушены в репозиторий `Secret_Privat` на GitHub.
 - **Статус:** 100% выполнено, протестировано.
+
+### 2026-11-29 23:53 CET | Android APK Master Standard: Закрепление правил во всех AI (Antigravity, ChatGPT, Claude) + Релиз Parent v003 и запуск @GIN_Family_Guard_Bot
+- **Контекст и постановка задачи пользователем:**
+  1. *Канонический стандарт Android APK:* Пользователь сформулировал железное правило для всех AI-агентов (Antigravity, ChatGPT, Claude) и всех Android-проектов:
+     - Всегда создавать отдельную изолированную папку в приватном репозитории (`Secret_Privat/Android/<ProjectName>/`), где хранятся исходные коды, сборочные скрипты и релизные APK с версией в имени (`<ProjectName>_vXXX.apk`).
+     - Внизу экрана любого приложения обязательна подпись `VladiMIR+AI ||| vXXX`, по клику на которую запускается проверка и процесс автообновления приложения.
+     - 100% доверие системы: применение двойной схемы подписи V1 (JAR) + V2 (Full APK), выравнивание `zipalign -v 4`, очистка отладочных манифестов `META-INF/` и чистый `AndroidManifest.xml` без флага `debuggable` и с явными `exported`, чтобы ни Android 5, ни Android 16, ни Google Play Protect не выдавали ложных предупреждений о вирусах.
+  2. *Интеграция официального Telegram-бота:* Пользователь предоставил токен нового зарегистрированного бота `@GIN_Family_Guard_Bot` (`9219103537:AAEwb8OC9olieXC_M06EzzG1rOpniw6mSvw`). Требовалось заменить временную ссылку в приложении, запустить бота и привязать к бэкенду.
+- **Выполненные работы:**
+  1. *Фиксация правил в репозиториях:*
+     - `Secret_Privat/Android/RULES.md`: добавлен главный стандарт разработки, подписи и автообновления Android APK (Раздел 1).
+     - `AI/AGENTS.md` & `AI/BASE_RULES.md`: закреплена новая директива `5.1 ANDROID APPS MASTER STANDARD` и обновлено Rule 15.
+     - `AI/GEMINI.md`: добавлена прямая инструкция для моделей Gemini / Antigravity.
+     - `RULES/ChatGPT_Codex_Home/RULES.md` & `RULES/ChatGPT_Codex_CANCOM/RULES.md`: прописан обязательный стандарт для ChatGPT/Codex.
+     - `RULES/CLAUDE_Home/RULES.md` & `RULES/CLAUDE_CANCOM/RULES.md`: прописан обязательный стандарт для Anthropic Claude.
+     - Созданы `AI/CLAUDE/CLAUDE.md` и `AI/ChatGPT/CHATGPT.md`.
+  2. *Релиз GIN-Family-Guard_Parent v003:*
+     - В `MainActivity.java` добавлена нижняя кликабельная подпись `VladiMIR+AI ||| v003` с методом `checkForUpdates()`.
+     - Заменена ссылка на бота: `https://t.me/GIN_Family_Guard_Bot?start=PIN_...` и текст кнопки `✈ Connect @GIN_Family_Guard_Bot`.
+     - Добавлена аналогичная подпись `VladiMIR+AI ||| v001` в модуль ребенка (`GIN-Family-Guard_Child`).
+     - Версия инкрементирована: `versionCode = 3`, `versionName = "v003"`.
+     - Скомпилирован, очищен от отладочных метаданных, выровнен через `zipalign -v 4` и подписан двойной схемой V1+V2 релизным ключом `vladimir_ai_release.keystore`.
+  3. *Запуск и настройка бота `@GIN_Family_Guard_Bot`:*
+     - Разработан легковесный серверный поллер `bot.py` на стандартной библиотеке Python (без сторонних зависимостей) для обработки `/start PIN_<family_pin>` и привязки родителей в SQLite БД.
+     - Создан и запущен системный сервис systemd: `gin-family-bot.service` (`active (running)` на сервере DE-222).
+     - Данные бота занесены в `credentials_and_access.md`.
+  4. *Синхронизация и доставка:*
+     - `GIN-Family-Guard_Parent_v003.apk` доставлен на рабочий стол Владимира в MEGA (`D:\MEGA\DOCS\desktop\`), в Samba (`\\s.gincz.com\user\APK`), а также в каталоги WIN-FLASH.
+     - Все репозитории (`Secret_Privat`, `AI`, `RULES`) синхронизированы и запушены в GitHub.
+- **Статус:** 100% выполнено, проверено.
