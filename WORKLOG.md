@@ -8188,3 +8188,20 @@ etkvm) для виртуализации KVM/OCI.
      - Загружен через `mega-put` в `D:\MEGA\DOCS\desktop\` (1 актуальная версия) и `D:\MEGA\WIN-FLASH\Util-WINDOWS\Graphics\` (2 версии: v059 и v060).
      - Синхронизированы зеркала `GIN-Desktop` и `GIN-Wallpaper`.
 - **Статус:** ✅ 100% выполнено, протестировано и доставлено на Desktop в MEGA.
+
+### 2026-11-29 — GIN-Cinema: Устранение сбоя потокового вещания на Android TV и в Web (CDNVideoHub 403 Forbidden)
+- **Первопричина инцидента:**
+  1. *Анти-хотлинкинг CDNVideoHub:* Внешний upstream-сервис `plapi.cdnvideohub.com` активировал строгую валидацию заголовков `Referer` и `Origin`. Запросы без заголовков `Referer: https://cdnvideohub.com/` и `Origin: https://cdnvideohub.com` стали возвращать HTTP 403 Forbidden (`{"error":"forbidden"}`).
+  2. *Каскадный сбой стримов (404 Not Found):* Бэкенд GIN-Cinema (`/opt/gin_cinema/app/main.py`) в методе `get_cdnvideohub_manifest` запрашивал `api_url` только с `User-Agent`. При получении HTTP 403 метод выбрасывал `HTTPException(404, "CDNVideoHub video not found")`.
+  3. *Отказ на клиентах:* Поскольку CDNVideoHub является основным высокобитрейтным источником (1080p FHD HLS: LostFilm, RHS, HDRezka, Jaskier, Дубляж), при попытке воспроизведения любого фильма или сериала на телевизоре Android и в браузере плеер получал 404 на манифесте, перебирал озвучки и выдавал ошибку сбоя всех источников.
+  4. *Резервный HDRezka:* Зеркала HDRezka (`omnirezka.tv`, `hdrezka.club`) включили жесткий интерактивный анти-бот экран («Проверяем, что вы не бот!») с сессионной защитой.
+- **Выполненные исправления:**
+  1. *Бэкенд `main.py`:* В метод `get_cdnvideohub_manifest` внедрены обязательные валидные заголовки `Referer: https://cdnvideohub.com/`, `Origin: https://cdnvideohub.com`, современный UA `Chrome/131.0.0.0` и `Accept: application/json, text/plain, */*`.
+  2. *Провайдер `providers.py`:* В `get_cdnvideohub_sources` также внедрены заголовки `Referer` и `Origin` для гарантированной отдачи плейлистов.
+  3. *Перезапуск и верификация сервиса:* Перезапущен `gin-cinema.service` на `Oracle-49`.
+  4. *Тестирование:* Выполнены контрольные тесты манифестов и медиа-прокси:
+     - Сериал «Декстер» (s01e01): HTTP 200 OK, манифест HLS сформирован.
+     - Фильм «Зеленая миля»: HTTP 200 OK, манифест HLS сформирован.
+     - Тест сегмента `.ts` через медиа-прокси `/api/v1/proxy/media`: HTTP 200 OK (768 КБ получено).
+  5. *Синхронизация узлов:* Изменения синхронизированы в локальную кодовую базу DE-222 (`/root/AI/projects/gin-cinema/main.py`, `providers.py`).
+- **Статус:** 100% восстановлено и протестировано на Oracle-49 и DE-222.
