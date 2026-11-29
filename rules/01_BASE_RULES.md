@@ -97,13 +97,14 @@
 ### 1️⃣4️⃣ RULE 14: CLEAN TEXT FORMAT FOR MESSENGERS & STRICT PLAIN TEXT / RAW MODE
 * **Mobile & Messenger Clean Layout:** Keep responses clean and legible across mobile apps and messengers without broken layout artifacts.
 * **Strict Plain Text / Raw Mode Standard ("в текстовом формате" / "текстовый режим" / "plain text" / "raw"):**
-  - When Vladimir asks for an answer, text, or file in "текстовом формате", "текстовый режим", "в обычном тексте", or "raw":
-    1. **Zero Markdown & Rich Formatting:** Categorically forbidden to use headings (`#`, `##`, `###`), bold (`**text**`), italics (`*text*`), underline, strike-through, or HTML tags.
-    2. **Zero Word-like Bullets:** Categorically forbidden to use dots (`•`), asterisks (`*`), or indentation that renders as rich bullet points.
-    3. **Minus for Lists / Enumeration:** Any list or enumeration must strictly use a simple minus sign with a space:
+  - Whenever Vladimir asks for an answer, text, or file in "текстовом формате", "текстовый режим", "в обычном тексте", or "raw":
+    1. **Categorical Ban on Rich Formatting & Markdown:** Absolutely NO Markdown headers (`#`, `##`, `###`), NO bold (`**text**`), NO italics (`*text*`), NO underline, strike-through, or HTML tags.
+    2. **Categorical Ban on Word-like Bullets:** Absolutely NO dots (`•`), asterisks (`*`), pluses (`+`), or indentation that renders as rich bullet points.
+    3. **Minus for Lists / Enumeration:** Any list, enumeration, or itemization MUST strictly use a simple minus sign with a space:
        ` - первый`
        ` - второй`
-    4. **Pure Raw Text Output:** The output must be pure, clean plain text ready for immediate copy-pasting into any plain text editor or messenger without manual cleaning. Instant deterministic understanding from the very first request without requiring explanations.
+    4. **Categorical Ban on ```markdown Code Blocks with Rich Preview:** NEVER wrap the output in ````markdown` code blocks, as the chat UI defaults to "Preview" mode rendering formatted rich text with Word-like bullets. If a copy block is needed, strictly use plain ````text` or raw monospace blocks so the UI directly displays raw plain text without rich preview.
+    5. **Pure 1-Click Copyable Raw Output:** The output must be 100% clean, pure plain text ready for immediate copy-pasting into any plain text editor, terminal, or messenger without requiring manual cleanup of formatting artifacts. Instant deterministic understanding from the very first request without requiring explanations.
 
 ### 1️⃣5️⃣ RULE 15: STRICT VERSION INCREMENT ON EVERY CHANGE & MEGA DESKTOP DELIVERY
 * **Every change produces a new version:** Any bugfix, enhancement, layout tweak, or code change in application source files or installer scripts (`.cmd`, `.bat`, `.exe`) MUST increment the version (`v035` ➔ `v036`). In-place release overwriting is strictly prohibited.
