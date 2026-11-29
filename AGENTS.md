@@ -150,6 +150,14 @@
 * **Mandatory Proactive Domain Skills Activation:** Если задача затрагивает специализированную инженерную или отраслевую область (например, `server-hardening-zerotrust`, `cyber-defense-pentest`, `devops-cloud-engineering`, `secure-software-engineering`, `sysadmin-network-engineering` и др.), агент **ОБЯЗАН активировать и применить соответствующий скилл ПЕРЕД началом работы**. Работа «наугад» при наличии готовой инженерной базы знаний категорически запрещена.
 
 
+
+### 2️⃣1️⃣ RULE 21: ZERO-LEAK MANDATE FOR MASTER NODES & PRIVATE ASSETS
+* **Categorical Ban on Exposing Master Servers & Personal Domains in Public Subscriptions:**
+  - Master nodes `212.109.223.109` (RU-109 / FirstVDS) and `152.53.182.222` (DE-222 / NetCup) are PRIVATE core infrastructure. They MUST NEVER appear as public subscription mirrors, in user instructions, or in message headers.
+  - Personal domains (`*.gincz.com`, `prodvig-saita.ru` and private subdomains) must NEVER be exposed as public subscription endpoints.
+  - Public subscription feeds for GIN-VPN / HAPP MUST strictly use ONLY the 7 dedicated, isolated public mirrors: Secret GitHub Gist, Russian Triad disposable nodes (`195.158.255.208`, `31.59.126.191`), GitHub Raw, and jsDelivr/Fastly/GCore Open CDNs.
+  - In user-facing messages, all links for GIN-VPN and HAPP must be wrapped in code blocks (copy boxes) without leaking master IPs.
+
 ---
 
 # 🛸 Anti-Gravity Personal Directives (`ANTIGRAVITY_RULES.md`)
