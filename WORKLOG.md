@@ -8438,3 +8438,20 @@ etkvm) для виртуализации KVM/OCI.
   5. Отправлено автоматическое уведомление о релизе в Telegram через `notify_telegram.sh`.
   6. Все изменения зафиксированы в Git и отправлены в `Secret_Privat` и `AI`.
 - **Статус:** 100% выполнено, протестировано.
+
+### 2026-11-29 20:56 CET | Antigravity: Восстановление работоспособности на сервере Oracle-1 (Oracle-230)
+- **Контекст и проблема:**
+  Пользователь сообщил, что на сервере Oracle-1 (130.61.212.1, Oracle-230) не запускается / не работает Antigravity (agy).
+- **Диагностика и первопричины:**
+  1. Демон `antigravity-cli-daemon.service` висел в статусе running с PID 1529108 с 28 ноября, однако лог `cli.log` (размером 40 МБ) содержал непрерывный цикл реконнекта (`Reconnection attempt 16052 failed`) с ошибкой `HTTP 401 UNAUTHENTICATED: Request had invalid authentication credentials`.
+  2. Первопричина зависания: в памяти процесс держал протухший OAuth access-токен (срок действия 1 час), а фоновый процесс `python3 /root/get_auth_url.py` (PID 1528195) со связанным процессом `agy` (PID 1528197) висел в бессрочном ожидании, манипулируя файлами `antigravity-oauth-token` и `.bak`.
+  3. Задача cron `/etc/cron.d/antigravity-update` была синтаксически повреждена (звездочки `* * *` раскрылись в имена файлов директории `/root`), а в скрипте `/usr/local/bin/antigravity-update.sh` была синтаксическая ошибка на строке 38, из-за чего сервис не обновлялся и не перезапускался по ночному расписанию (оставалась версия 1.5.19).
+- **Выполненные действия и устранение:**
+  1. Завершены все зомби-процессы (`kill -9 1528195 1528197`).
+  2. Исправлен и синхронизирован эталонный скрипт `/usr/local/bin/antigravity-update.sh` с сервера `Oracle-49`.
+  3. Исправлена запись в `/etc/cron.d/antigravity-update` (`0 5 * * * root /usr/local/bin/antigravity-update.sh`).
+  4. Запущен апдейтер: бинарник `agy` обновлен до актуальной версии `1.5.20`.
+  5. Перезапущен юнит `systemctl --user restart antigravity-cli-daemon.service`.
+  6. Проверен статус сервиса: `Active: active (running)`, лог подтвердил: `Connection status: Connected`, WebChannel V2 успешно подключен к Google Cloud.
+  7. Мусорные отладочные скрипты из `/root/` перенесены в `/root/.gemini/antigravity-cli/auth_backup/`.
+- **Статус:** 100% выполнено, Antigravity на Oracle-1 активен и готов к работе.
