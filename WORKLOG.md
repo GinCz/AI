@@ -4549,7 +4549,6 @@ h.commit(SYSREG)  # в†’ "Registry committed successfully!"
   5. `STOLB_24` (144.124.239.24) вЂ” Stolb-24
   6. `PILIK_33` (195.63.138.33) вЂ” Pilik-33
   7. `ILYA_221` (89.110.69.221) вЂ” ILYA-176
-  8. `SO_38` (144.124.233.38) вЂ” SO-38
   9. `AWS_12` (18.195.117.12) вЂ” AWS-12
   10. `IONOS_38` (82.223.116.38) вЂ” IONOS-38
 - **Р РµР·СѓР»СЊС‚Р°С‚:** 10/10 РЅРѕРґ СѓСЃРїРµС€РЅРѕ РѕР±РЅРѕРІР»РµРЅС‹, Р°Р»РёР°СЃС‹ `style`, `theme`, `load`, `sos` Р°РєС‚СѓР°Р»РёР·РёСЂРѕРІР°РЅС‹ Рё РїСЂРѕРІРµСЂРµРЅС‹.
@@ -8640,3 +8639,10 @@ etkvm) для виртуализации KVM/OCI.
      - Релиз доставлен на рабочий стол Владимира в MEGA (`D:\MEGA\DOCS\desktop\`), в Samba (`\\s.gincz.com\user\APK`), а также в каталоги WIN-FLASH.
   5. *Синхронизация репозиториев:* Все изменения зафиксированы и отправлены в `Secret_Privat` на GitHub. В публичных репозиториях токены строго маскируются.
 - **Статус:** 100% выполнено, инцидент безопасности закрыт.
+
+### [2026-11-30 23:48] Decommission & Complete Removal of SO_38 (144.124.233.38)
+- **Node Decommissioning**: Fully purged server `144.124.233.38` (`SO_38` / `SO-38`) across all repositories, configs, scripts, and documentation upon user deletion request.
+- **Affected Subsystems Cleaned**:
+  - `Linux_Server_Public`: IPGuard/blacklist monitors, CrowdSec whitelist/configs, stat scripts (`servers_stat.sh`, `stat_all.sh`, `all_servers_stars.sh`), Samba repair scripts, backup scripts.
+  - `Secret_Privat`: VPN configurations, `gin_sub_updater.py` / `gin_sub_updater_us.py` (VIP-SO38 / Transit-SO38 removed), `vpn_targets.json`, `servers_ip.conf`, SMB scripts, Oracle catcher lists, server inventory docs.
+  - `AI`: rules definitions, server maps, and `infrastructure.md`.

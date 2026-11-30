@@ -158,7 +158,6 @@
   - **AWS_AXIANS:** `3.67.43.82` (Debian 12, Free Tier до 16.09.2027);
   - **ORACLE_157:** `130.61.101.157` (Debian 12 ARM64, 3 OCPU/20GB/150GB, Cinnamon GUI);
   - **ORACLE_230:** `130.61.139.230` (Debian 12 ARM64, 1 OCPU/4GB/50GB, 3X-UI VPN);
-  - **VPN-узлы:** ALEX_51 (`212.34.148.51`), STOLB_24 (`144.124.239.24`), PILIK_33 (`195.63.138.33`), ILYA_176 (`146.103.110.176`), SO_38 (`144.124.233.38`);
   - **Windows серверы:** POHODA (`87.199.206.79`), WIN_POGODA_79 (`89.124.79.62`).
 * **Неинтерактивный режим SSH (Anti-Hang):** Всегда использовать флаги:
   `ssh -o BatchMode=yes -o ConnectTimeout=5 -o ServerAliveInterval=5 -o ServerAliveCountMax=1 -i ~/.ssh/id_ed25519 root@<IP> "<команда>"`
