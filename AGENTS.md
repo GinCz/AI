@@ -351,3 +351,8 @@
   On server RU-109, any port 80 redirect to HTTPS MUST include `$request_uri` (e.g. `return 301 https://$host$request_uri;` or `return 301 https://prodvig-saita.ru$request_uri;`). Categorically forbidden to omit `$request_uri` (e.g. `return 301 https://prodvig-saita.ru;`), which strips paths (`/test`, `/vpn/`, `/server-set/`) and permanently poisons the 301 redirect cache in mobile iOS Safari / Chrome.
 * **Direct 1-Step Redirection for Script & Utility Endpoints:**
   Dedicated test or utility endpoints (`/test/`, `/vpn/`, `/server-set/`, `/ip/`) must have explicit location blocks on both port 80 and port 443 with direct one-step routing to the canonical trailing slash (`return 301 https://prodvig-saita.ru/test/;`), preventing double redirects and broken relative AJAX requests (`ping.php`, `send_report.php`).
+
+### 2️⃣2️⃣ RULE 22: GOOGLE CALENDAR AUDIT & OBSOLETE EVENT PURGE INVARIANT
+* **Exhaustive Discovery First:** When instructed to create, update, or deduplicate calendar events, search broadly across all related terms (service name, company, domain, IP addresses, account IDs). Never limit discovery to a narrow substring or assume no duplicates exist based on one specific query.
+* **Audit Target Time Slot:** Always inspect the actual target date and time slot (`gcalendar readonly events` / `search`) to detect any existing, similar, or obsolete recurring events.
+* **Strict Single Active Reminder Standard:** Automatically purge all superseded, duplicate, or decommissioned events (`gcalendar mutate delete`) BEFORE or immediately upon creating the new one. There must strictly remain **ONE** comprehensive, authoritative reminder in the user's calendar.
