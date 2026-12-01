@@ -20,5 +20,5 @@ This directory houses the foundational operational standards required for autono
 
 1. **Step 1 (Root/Universal):** Load [`AI_RULES.md ↗`](AI_RULES.md) once during bootstrap.
 2. **Step 2 (Local Cache):** Cache rules locally in `C:\AI\<AI_NAME>\RULES.md` or `/root/AI_157/RULES.md`.
-3. **Step 3 (Specialized Modules):** Load domain configurations from [`../context-economy/ ↗`](../context-economy/) and [`../vscode/ ↗`](../vscode/).
-4. **Step 4 (Expert Skills Framework):** Navigate to [`../skills/ ↗`](../skills/) (or [`../skills/ALL_SKILLS.md ↗`](../skills/ALL_SKILLS.md)) and activate all domain skills into model capabilities.
+3. **Step 3 (Specialized Modules):** Load domain configurations from ``../context-economy/ ↗`` (`../context-economy/`) and ``../vscode/ ↗`` (`../vscode/`).
+4. **Step 4 (Expert Skills Framework):** Navigate to ``../skills/ ↗`` (`../skills/`) (or ``../skills/ALL_SKILLS.md ↗`` (`../skills/ALL_SKILLS.md`)) and activate all domain skills into model capabilities.

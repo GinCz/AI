@@ -1,7 +1,7 @@
 # ⚡ AI Token Economy: The Master Zero-Waste Engineering Specification
 
 > **Production engineering patterns, architectural heuristics, and context optimization protocols for achieving 90%+ token reduction across autonomous coding agents and LLMs (Google Antigravity, Cursor, Claude Code, OpenAI Codex, VS Code Continue, GitHub Copilot).**  
-> *Repository:* [GitHub: GinCz/AI ↗](https://github.com/GinCz/AI) | *Author:* [Vladimir Bulantsev (@GinCz) ↗](https://github.com/GinCz) | *Version:* v2026-10-21
+> *Repository:* [GitHub: GinCz/AI ↗](https://github.com/GinCz/AI-public) | *Author:* [Vladimir Bulantsev (@GinCz) ↗](https://github.com/GinCz) | *Version:* v2026-10-21
 
 ---
 
@@ -143,4 +143,4 @@ obj/
 ```
 
 ---
-*Maintained and versioned in [GitHub: GinCz/AI ↗](https://github.com/GinCz/AI).*
+*Maintained and versioned in [GitHub: GinCz/AI ↗](https://github.com/GinCz/AI-public).*

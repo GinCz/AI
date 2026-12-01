@@ -16,16 +16,16 @@
 ### 9️⃣ RULE 9: MODEL-SPECIFIC WORKSPACE ARCHITECTURE (`AI/` CANONICAL STRUCTURE)
 * Every AI model must operate strictly within its isolated sandbox in the structured local workspace on PC or Server:
 ```text
-D:\AI\ (на Linux: /root/.AI/)
+D:\AI\ (Linux: /root/.AI/)
 ├── GitHub/
-│   ├── BASE/            <-- Единственное каноническое место репозитория GinCz/BASE
-│   ├── Secret_Privat/   <-- Приватные проекты, скрипты, ключи и rules.ai
-│   ├── Windows_scripts/ <-- Публичные утилиты и скрипты
-│   └── ...              <-- Все остальные Git-репозитории
-├── GEMINI/              <-- Песочница Gemini (своя папка temp/)
-├── ChatGPT/             <-- Песочница ChatGPT (своя папка temp/)
-├── CLAUDE/              <-- Песочница Claude (своя папка temp/)
-└── VSCode/              <-- Песочница VS Code (своя папка temp/)
+│   ├── BASE/            <-- Only canonical location for GinCz/BASE
+│   ├── Secret_Privat/   <-- Private projects, scripts, keys, and rules.ai
+│   ├── Windows_scripts/ <-- Public utilities and scripts
+│   └── ...              <-- All other Git repositories
+├── GEMINI/              <-- Gemini sandbox (dedicated temp/ folder)
+├── ChatGPT/             <-- ChatGPT sandbox (dedicated temp/ folder)
+├── CLAUDE/              <-- Claude sandbox (dedicated temp/ folder)
+└── VSCode/              <-- VS Code sandbox (dedicated temp/ folder)
 ```
 * **Canonical Location of `BASE`:** The database repository `GinCz/BASE` resides **strictly inside `GitHub/`** (`D:\AI\GitHub\BASE\` on Windows, `/root/.AI/github/BASE/` on Linux). Local shortcuts, symlinks, and NTFS Junctions in the root of `AI/` are strictly prohibited.
 * **Per-Model `temp/` Sandboxes:** Every model operates in its own isolated sandbox and must create all temporary files, scripts, and builds strictly in its own `temp/` folder (`D:\AI\<Model>\temp\` or `/root/.AI/<Model>/temp/`). A shared root `temp/` is forbidden.
@@ -78,7 +78,7 @@ D:\AI\ (на Linux: /root/.AI/)
 
 ### 1️⃣7️⃣ RULE 17: DIRECT GITHUB WEB UI LINKS & MANDATORY EDIT-ENABLED REPO LINKS
 * **Strict Web UI Links (Edit Button Mandate):** All references to GitHub files must point directly to the standard GitHub web UI (`https://github.com/<owner>/<repo>/blob/main/<filepath> ↗`). This guarantees immediate access to web controls (the "Edit this file" button, commit history, blame).
-* **Strict Prohibition on `raw.githubusercontent.com` and Local `file:///` for Repo Files:** Never provide `raw.githubusercontent.com` links or local `file:///` URIs when referencing GitHub files or synchronization results.
+* **Strict Prohibition on `raw.githubusercontent.com` and Local ``file-uri://`` for Repo Files:** Never provide `raw.githubusercontent.com` links or local ``file-uri://`` URIs when referencing GitHub files or synchronization results.
 * **Mandatory Clickable Links on Any Change:** Every important response that introduces commits, pushes, or file modifications in any GitHub repository MUST include direct clickable markdown links with an arrow `↗` leading to the modified GitHub files and repository.
 
 ### 1️⃣8️⃣ RULE 18: INTERACTIVE DOMAIN SKILLS ONBOARDING & ON-DEMAND LOADING (`skills/`)
@@ -121,17 +121,17 @@ D:\AI\ (на Linux: /root/.AI/)
 * **Root Cause Reporting on Hang:**
   - Upon terminating a hung task, immediately analyze captured logs, identify the root cause (e.g. interactive prompt, missing `-y` flag, locked port, SSH timeout), and present an autonomous 1-click resolution.
 
-### 2️⃣0️⃣ RULE 20: AUTOMATED GMAIL JOB REJECTION PURGE ("ПОЧИСТИ МОЮ ПОЧТУ ОТ ОТКАЗОВ О РАБОТЕ")
+### 2️⃣0️⃣ RULE 20: AUTOMATED GMAIL JOB REJECTION PURGE
 * **Canonical Trigger:**
-  - When Vladimir requests: *«Почисти мою почту от отказов о работе»*, *«Удали отказы по работе из почты»*, *«Посмотри отказы по вакансиям за последние пару месяцев и удали их»*.
+  - When Vladimir requests: *"Clean my inbox of job rejections"*, *"Delete job rejection emails"*, or *"Check job rejections from the last couple of months and remove them"*.
 * **Zero Redundant Questions:**
   - Immediately execute `gmail clean-rejections --days 90` or `python3 /root/.AI/github/AI/skills/gmail-job-cleaner/scripts/clean_job_rejections.py`.
 * **Multi-Lingual Rejection Matrix (CZ, EN, DE, RU):**
   - Accurately detects rejection phraseology across ATS platforms (Jobs.cz, LinkedIn, Teamio ATS, StartupJobs, Workday, SAP SuccessFactors, Greenhouse, Lever).
 * **Strict Negative Invariants (Zero False Positives):**
-  - NEVER touch application confirmations (*«Zařadili jsme Vás do výběrového řízení»*, *«Děkujeme za projevení zájmu»*), recruiter InMail outreach, calendar interview invites, or utility/bank/hosting emails.
+  - NEVER touch application confirmations (*"Zařadili jsme Vás do výběrového řízení"*, *"Děkujeme za projevení zájmu"*), recruiter InMail outreach, calendar interview invites, or utility/bank/hosting emails.
 * **Safe Deletion Protocol:**
-  - Safely copies messages to `[Gmail]/Корзина` (`\Trash`) by IMAP UID and expunges from `INBOX` (30 days Google recovery window).
+  - Safely copies messages to `[Gmail]/Trash` (`\Trash`) by IMAP UID and expunges from `INBOX` (30 days Google recovery window).
 * **Structured Audit Reporting:**
   - Deliver a concise summary table of removed items: Company, Role, Date, Sender, and Rejection phrase quote.
 ### 2️⃣1️⃣ RULE 21: MANDATORY ROLLBACK PLAN & PRE-CHANGE BACKUP

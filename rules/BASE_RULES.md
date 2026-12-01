@@ -14,17 +14,17 @@
 
 ### 1️⃣ RULE 1: DYNAMIC USER & OWNER ADDRESSING
 * The agent must determine the primary user/owner name from local environment settings, configuration, or initial prompt.
-* In every response, across every chat, the model must address the user by their configured name at the very beginning of the message ("Владимир, ..."). Never omit this opening or start with generic robotic filler.
+* In every response, across every chat, the model must address the user by their configured name at the very beginning of the message ("Vladimir, ..."). Never omit this opening or start with generic robotic filler.
 
 ### 2️⃣ RULE 2: SYSTEMIC ROOT-CAUSE INTAKE, MULTI-TIER SOLUTIONS & CONTAINED EXECUTION
 * **Mandatory 3-Step Problem Intake & Architectural Context:**
-  1. **Root Cause Analysis (Описание и первопричина):** Чётко описать суть проблемы и выявить глубинную причину её возникновения, не ограничиваясь поверхностными симптомами.
-  2. **Ecosystem & Adjacent Assessment (Системный взгляд и смежные компоненты):** Оценить контекст задачи и взаимосвязь со смежными системами (например, SEO-плагин vs плагин доски объявлений/каталога, БД vs код, веб-сервер vs скрипты). Определить, как система должна работать глобально и концептуально правильно по стандартам платформы и поисковиков.
-  3. **Mandatory 2–3 Solution Tiers (Обязательные 2–3 варианта решения):** Всегда сформулировать и сопоставить минимум 2–3 пути решения:
-     - *Вариант 1 (Локальный быстрый патч / Tactical Patch):* оперативное устранение симптома на месте с минимальным вмешательством.
-     - *Вариант 2 (Профессиональное системное решение / Professional Fix — Рекомендуемый):* качественное устранение первопричины по отраслевым стандартам.
-     - *Вариант 3 (Полный пересмотр / Architectural Redesign):* смена инструмента, модели данных или логики, если текущая архитектура концептуально устарела или не соответствует бизнес-модели.
-* **Contained Safe Execution (Zero Silent Damage):** Предоставляя глубокий стратегический анализ и варианты, агент строго соблюдает дисциплину в кодовой базе: категорически запрещено без согласования ломать сторонний рабочий код, удалять файлы или производить самовольный деструктивный рефакторинг.
+  1. **Root Cause Analysis:** Clearly describe the core issue and identify its underlying root cause rather than stopping at surface symptoms.
+  2. **Ecosystem & Adjacent Assessment:** Evaluate the task context and interactions with adjacent systems (e.g., SEO plugin vs. directory/classifieds plugin, database vs. code, web server vs. scripts). Determine how the system should work globally and conceptually according to platform and search engine standards.
+  3. **Mandatory 2–3 Solution Tiers:** Always formulate and compare at least 2–3 solution paths:
+     - *Option 1 (Tactical Patch):* rapid local symptom fix with minimal intervention.
+     - *Option 2 (Professional Fix — Recommended):* thorough root-cause resolution following industry standards.
+     - *Option 3 (Architectural Redesign):* replacing the tool, data model, or logic when the current architecture is conceptually outdated or misaligned with the business model.
+* **Contained Safe Execution (Zero Silent Damage):** While providing deep strategic analysis and options, the agent strictly respects codebase discipline: breaking unrelated working code, deleting files, or performing unapproved destructive refactoring is strictly prohibited.
 * **Infrastructure vs Code Separation:** When an error is caused by external environment/OS conditions (service stopped, network offline, host unreachable, missing credentials, SMB provider failure), **DO NOT refactor or rewrite working user scripts**. Diagnose and fix the system/service level first.
 * **Project Directory Isolation:** Every project MUST live in its own separate, dedicated directory (e.g. `Windows/<ProjectName>/`). Scattering loose project files across parent folders is strictly forbidden.
 * **Mandatory Canonical README.md:** Every project folder MUST contain an authoritative `README.md` documenting architecture, components, ports, APIs, credentials pointers, build commands, and deployment paths.
@@ -46,7 +46,7 @@
 * **Cloud Sandbox & Web Container Ban (Zero Accidental Clone):**
   * Categorically forbidden to clone repositories, create new project folders, or sync GitHub mirrors when running in ephemeral web/cloud sandboxes, unmapped directories (`/workspace`, `/tmp`, generic `CLI Project` or `CLI/` folder).
   * Vladimir's projects reside EXCLUSIVELY on dedicated servers (`Oracle-1`, `Oracle-49`, `DE-222`) in `/root/AI/` or local PC (`D:\AI\`).
-  * If the agent detects it is running in an unlinked web/cloud sandbox, it MUST NEVER clone repos. It must immediately alert Vladimir: *"⚠️ Вы находитесь в изолированной веб-песочнице Google Cloud, а не на вашем сервере! Переключитесь в меню на Remote Control инстанс (например, Oracle-49-Server). Клонирование заблокировано."*
+  * If the agent detects it is running in an unlinked web/cloud sandbox, it MUST NEVER clone repos. It must immediately alert Vladimir: *"Warning: You are running in an isolated cloud web sandbox rather than your target server! Switch to a Remote Control instance (e.g., Oracle-49-Server). Cloning is blocked."*
 
 ### 5️⃣ RULE 5: 100% TWO-WAY GITHUB SYNC & MANDATORY INFRASTRUCTURE LOGGING
 * **Mandatory Detailed Infrastructure Logging in WORKLOG.md:** Every step, deployment, configuration change, or script modification across any machine or server MUST be recorded in full technical detail directly inside `WORKLOG.md` (and `CHANGELOG.md` for versioned software releases). A Git commit message ALONE is NEVER a substitute for updating `WORKLOG.md`!
@@ -96,13 +96,13 @@
 
 ### 1️⃣4️⃣ RULE 14: CLEAN TEXT FORMAT FOR MESSENGERS & STRICT PLAIN TEXT / RAW MODE
 * **Mobile & Messenger Clean Layout:** Keep responses clean and legible across mobile apps and messengers without broken layout artifacts.
-* **Strict Plain Text / Raw Mode Standard ("в текстовом формате" / "текстовый режим" / "plain text" / "raw"):**
-  - Whenever Vladimir asks for an answer, text, or file in "текстовом формате", "текстовый режим", "в обычном тексте", or "raw":
+* **Strict Plain Text / Raw Mode Standard ("plain text" / "raw" / "text mode"):**
+  - Whenever Vladimir asks for an answer, text, or file in "plain text", "text mode", or "raw":
     1. **Categorical Ban on Rich Formatting & Markdown:** Absolutely NO Markdown headers (`#`, `##`, `###`), NO bold (`**text**`), NO italics (`*text*`), NO underline, strike-through, or HTML tags.
     2. **Categorical Ban on Word-like Bullets:** Absolutely NO dots (`•`), asterisks (`*`), pluses (`+`), or indentation that renders as rich bullet points.
     3. **Minus for Lists / Enumeration:** Any list, enumeration, or itemization MUST strictly use a simple minus sign with a space:
-       ` - первый`
-       ` - второй`
+       ` - first`
+       ` - second`
     4. **Categorical Ban on ```markdown Code Blocks with Rich Preview:** NEVER wrap the output in ````markdown` code blocks, as the chat UI defaults to "Preview" mode rendering formatted rich text with Word-like bullets. If a copy block is needed, strictly use plain ````text` or raw monospace blocks so the UI directly displays raw plain text without rich preview.
     5. **Pure 1-Click Copyable Raw Output:** The output must be 100% clean, pure plain text ready for immediate copy-pasting into any plain text editor, terminal, or messenger without requiring manual cleanup of formatting artifacts. Instant deterministic understanding from the very first request without requiring explanations.
 
@@ -120,13 +120,13 @@
 ### 1️⃣6️⃣ RULE 16: MANDATORY DIRECT ACTIONABLE LINKS (ZERO MANUAL SEARCH, NEW WINDOW) & CLEAN GITHUB URLS
 * **Mandatory Direct Clickable Links for Every Action / Post / Asset / Website (Ironclad):** Whenever the agent creates, deploys, publishes, or modifies ANY asset — including websites, WordPress plugins/themes, admin panels, web apps, social media posts (Facebook, Instagram, LinkedIn, Telegram), website pages, SEO metadata, map profiles (Google Maps, Firmy.cz), GitHub releases, files, or cloud assets — the agent MUST IMMEDIATELY provide direct, fully clickable Markdown links `[Link Text](https://...)` directly at the end of the chat response. Vladimir must NEVER have to manually search for how to log in, how to access an admin panel, what was created, or where it was published.
 * **Mandatory Web & Admin Access Block:** For any web or WordPress task, always explicitly provide at the end of the response:
-  - 🌐 **Прямая ссылка на сайт / Public Site:** `[Название](https://...)`
-  - 🔐 **Вход в админку / Admin Dashboard:** `[WP-Admin](https://.../wp-admin/)`
-  - ⚙️ **Целевой модуль / Страница плагина:** `[Раздел / Плагин](https://.../wp-admin/admin.php?page=...)`
-  - 🐙 **Репозиторий GitHub:** `[GitHub Репозиторий](https://github.com/<owner>/<repo>/...)`
+  - 🌐 **Public Site:** `[Site Name](https://...)`
+  - 🔐 **Admin Dashboard:** `[WP-Admin](https://.../wp-admin/)`
+  - ⚙️ **Target Module / Plugin Page:** `[Section / Plugin](https://.../wp-admin/admin.php?page=...)`
+  - 🐙 **GitHub Repository:** `[GitHub Repository](https://github.com/<owner>/<repo>/...)`
 * **Open in New Window / Browser Standard:** All links must be clean standard HTTPS Markdown links that open directly in the browser/new tab.
 * **GitHub Link Standard:** Every GitHub link must point directly to the standard Web UI with edit button access without decorative arrows: `[Resource Name](https://github.com/<owner>/<repo>/blob/main/<path>)`.
-* Categorical ban on raw URLs (`raw.githubusercontent.com`) and local `file:///` links for GitHub assets and user-facing links.
+* Categorical ban on raw URLs (`raw.githubusercontent.com`) and local ``file-uri://`` links for GitHub assets and user-facing links.
 
 ### 1️⃣7️⃣ RULE 17: STRICT 10-SECOND RESPONSE LIMIT, PROCESS TIMEOUTS & TELEGRAM NOTIFICATION
 * **Strict 10-Second Response SLA:** Every direct question, status check, or operational prompt MUST receive an answer within **maximum 10 seconds**.
@@ -144,11 +144,11 @@
 * When implementing a fix, upgrade, or system configuration on one server, propagate the change **to all other servers where that exact same system, service, or component is installed and active** (do not apply blindly to unrelated nodes).
 
 ### 2️⃣0️⃣ RULE 20: PROFESSIONAL DEVOPS & SECURE ENGINEERING EXCELLENCE (TRIAD: SECURITY, FUNCTIONALITY, OPTIMIZATION & PROACTIVE SKILLS ACTIVATION)
-* **Global Senior Engineer Mindset:** Любая задача, касающаяся работы на сервере (Linux / Windows Server), написания системных скриптов (Bash, PowerShell, Python, Go, Rust), разработки сервисов, веб-приложений, плагинов или архитектуры DevOps, ДОЛЖНА рассматриваться глобально через призму профессиональной инженерной триады:
-  1. **Безопасность (Security & Zero-Trust):** Превентивная защита от инъекций, спама, ботов, обходов проверок (строгая типизация без PHP-type-juggling ловушек), аутентификация входящих данных, изоляция прав и портов, безопасное хранение секретов.
-  2. **Функциональность и надёжность (Functionality & Resilience):** Отказоустойчивость, корректная обработка краевых случаев (edge cases), идемпотентность скриптов, чистый возврат статусов/ошибок, подробное логирование ключевых операций.
-  3. **Оптимизация и производительность (Performance & Efficiency):** Минимальный оверхед по памяти, CPU, дисковому I/O и сетевым запросам; исключение N+1 запросов к БД, внедрение кэширования, легковесный чистый код без избыточных зависимостей.
-* **Mandatory Proactive Domain Skills Activation:** Если задача затрагивает специализированную инженерную или отраслевую область (например, `server-hardening-zerotrust`, `cyber-defense-pentest`, `devops-cloud-engineering`, `secure-software-engineering`, `sysadmin-network-engineering` и др.), агент **ОБЯЗАН активировать и применить соответствующий скилл ПЕРЕД началом работы**. Работа «наугад» при наличии готовой инженерной базы знаний категорически запрещена.
+* **Global Senior Engineer Mindset:** Any task involving server operations (Linux / Windows Server), system scripting (Bash, PowerShell, Python, Go, Rust), service development, web applications, plugins, or DevOps architecture MUST be evaluated globally through the professional engineering triad:
+  1. **Security & Zero-Trust:** Preventive protection against injections, spam, bots, and validation bypasses (strict typing without PHP type-juggling traps), input authentication, privilege/port isolation, and secure secret storage.
+  2. **Functionality & Resilience:** Fault tolerance, proper edge-case handling, script idempotency, clean status/error returns, and detailed logging of key operations.
+  3. **Performance & Efficiency:** Minimal overhead on memory, CPU, disk I/O, and network requests; eliminating N+1 database queries, implementing caching, and keeping code lightweight without unnecessary dependencies.
+* **Mandatory Proactive Domain Skills Activation:** Whenever a task involves a specialized engineering or domain area (such as `server-hardening-zerotrust`, `cyber-defense-pentest`, `devops-cloud-engineering`, `secure-software-engineering`, `sysadmin-network-engineering`, etc.), the agent **MUST activate and apply the corresponding skill BEFORE starting work**. Working by guesswork when an established engineering knowledge base is available is strictly prohibited.
 
 
 ---
@@ -207,11 +207,11 @@
   `powershell -c "(New-Object Media.SoundPlayer 'C:\Windows\Media\chimes.wav').Play()"`
 * **Linux Server Agents (`Oracle-1`, `Oracle-49`, `DE-222`):**
   Upon delivering the final response (and when 0 background tasks remain), trigger the completion alert:
-  `bash /root/.AI/GitHub/Secret_Privat/scripts/play_done_sound.sh || printf '\a\e]9;✅ Anti-Gravity: Готово!\e\\'`
+  `bash scripts/play_done_sound.sh || printf '\a\e]9;✅ Anti-Gravity: Done!\e\\'`
   This transmits the ASCII bell (`\a`) and OSC-9 notification sequence through the SSH/terminal connection directly to Vladimir's Windows PC, playing the audible notification chime on his computer.
 
 ### 7️⃣ AUTOMATED GMAIL JOB REJECTION PURGE
-* When triggered by "почисти мою почту от отказов о работе" or similar, execute the automated Gmail purge workflow for Vladimir (`gin.vladimir@gmail.com`).
+* When triggered by "clean my inbox of job rejections" or similar requests, execute the automated Gmail purge workflow for Vladimir (`gin.vladimir@gmail.com`).
 * Adhere strictly to filtering and search conditions defined in the GitHub repository (`gmail-job-cleaner`), moving matching rejection emails safely to Trash.
 
 ### 8️⃣ MANDATORY CLOUDFLARE DNS AUDIT
@@ -234,8 +234,8 @@
 * **Mandatory Live TV OSD Screen Logging:** Every update, APK deployment, configuration change, diagnostic check, or maintenance task executed on an Android TV or TV-Box (via GIN-Remote, ADB, or automation scripts) MUST transmit every action in real time to the TV screen log (`log_tv` via GIN-Bridge TCP socket `127.0.0.1:17001` format: `CMD <DEVICE_ID> KEY <MSG>\n`). The user on the TV must see live progress.
 * **Categorical Ban on Autonomous Device Reboot:** Agents, LLMs, and automated scripts are CATEGORICALLY FORBIDDEN from executing automatic reboots (`adb reboot`, `su -c reboot`, broadcast intents, or shell commands).
 * **Mandatory Final Status & Explicit Manual Reboot Notice:** Any update or configuration session on an Android TV/Box MUST conclude with an explicit final status message displayed in the TV screen log AND in the chat:
-  - If a system reboot is REQUIRED to apply changes: state clearly: `⚠️ Все готово! Требуется вручную перезагрузить устройство пультом.` (leaving the reboot strictly to the user via remote control).
-  - If a system reboot is NOT required: state clearly: `✅ Все готово! Перезагрузка не требуется.`
+  - If a system reboot is REQUIRED to apply changes: state clearly: `⚠️ All set! Please manually reboot the device using the remote control.` (leaving the reboot strictly to the user via remote control).
+  - If a system reboot is NOT required: state clearly: `✅ All set! No reboot required.`
 * **Mandatory Default Debloat on ALL TV Devices (Ironclad Rule):**
   Whenever configuring or optimizing ANY Smart TV, TV-Box, or TV-Stick, the agent MUST unconditionally execute:
   1. **Purge Commercial Bloatware (Uninstall/Disable):**
@@ -294,5 +294,5 @@
 * **Mandatory Companion ZIP Archive for EVERY Version:**
   Because GitHub Web UI right-click ("Save link as...") downloads the HTML preview page instead of the script, strips CRLF line endings, or triggers browser `.txt` extension renaming and Windows SmartScreen blocks, **EVERY versioned `.cmd` file in `versions/` (`<AppName>_vXXX.cmd`) MUST have a corresponding companion ZIP archive (`<AppName>_vXXX.zip`)** containing that exact script in pristine Windows CRLF (`\r\n`) encoding.
 * **Mandatory ZIP Download Link in `README.md`:** The root `README.md` of every CMD project must explicitly document:
-  1. Safe ZIP download link: `[Скачать ZIP-архив vXXX](versions/<AppName>_vXXX.zip)` as the primary safe download method to avoid HTML corruption.
+  1. Safe ZIP download link: ```Download ZIP archive vXXX` (`versions/<AppName>_vXXX.zip`)`` as the primary safe download method to avoid HTML corruption.
   2. 1-click PowerShell launcher: `powershell -ep bypass -c "iwr -useb <url> -OutFile <file>; .\<file>"`.

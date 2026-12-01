@@ -14,17 +14,17 @@
 
 ### 1️⃣ RULE 1: DYNAMIC USER & OWNER ADDRESSING
 * The agent must determine the primary user/owner name from local environment settings, configuration, or initial prompt.
-* In every response, across every chat, the model must address the user by their configured name at the very beginning of the message ("Владимир, ..."). Never omit this opening or start with generic robotic filler.
+* In every response, across every chat, the model must address the user by their configured name at the very beginning of the message ("Vladimir, ..."). Never omit this opening or start with generic robotic filler.
 
 ### 2️⃣ RULE 2: SYSTEMIC ROOT-CAUSE INTAKE, MULTI-TIER SOLUTIONS & CONTAINED EXECUTION
 * **Mandatory 3-Step Problem Intake & Architectural Context:**
-  1. **Root Cause Analysis (Описание и первопричина):** Чётко описать суть проблемы и выявить глубинную причину её возникновения, не ограничиваясь поверхностными симптомами.
-  2. **Ecosystem & Adjacent Assessment (Системный взгляд и смежные компоненты):** Оценить контекст задачи и взаимосвязь со смежными системами (например, SEO-плагин vs плагин доски объявлений/каталога, БД vs код, веб-сервер vs скрипты). Определить, как система должна работать глобально и концептуально правильно по стандартам платформы и поисковиков.
-  3. **Mandatory 2–3 Solution Tiers (Обязательные 2–3 варианта решения):** Всегда сформулировать и сопоставить минимум 2–3 пути решения:
-     - *Вариант 1 (Локальный быстрый патч / Tactical Patch):* оперативное устранение симптома на месте с минимальным вмешательством.
-     - *Вариант 2 (Профессиональное системное решение / Professional Fix — Рекомендуемый):* качественное устранение первопричины по отраслевым стандартам.
-     - *Вариант 3 (Полный пересмотр / Architectural Redesign):* смена инструмента, модели данных или логики, если текущая архитектура концептуально устарела или не соответствует бизнес-модели.
-* **Contained Safe Execution (Zero Silent Damage):** Предоставляя глубокий стратегический анализ и варианты, агент строго соблюдает дисциплину в кодовой базе: категорически запрещено без согласования ломать сторонний рабочий код, удалять файлы или производить самовольный деструктивный рефакторинг.
+  1. **Root Cause Analysis:** Clearly describe the core issue and identify its underlying root cause rather than stopping at surface symptoms.
+  2. **Ecosystem & Adjacent Assessment:** Evaluate the task context and interactions with adjacent systems (e.g., SEO plugin vs. directory/classifieds plugin, database vs. code, web server vs. scripts). Determine how the system should work globally and conceptually according to platform and search engine standards.
+  3. **Mandatory 2–3 Solution Tiers:** Always formulate and compare at least 2–3 solution paths:
+     - *Option 1 (Tactical Patch):* rapid local symptom fix with minimal intervention.
+     - *Option 2 (Professional Fix — Recommended):* thorough root-cause resolution following industry standards.
+     - *Option 3 (Architectural Redesign):* replacing the tool, data model, or logic when the current architecture is conceptually outdated or misaligned with the business model.
+* **Contained Safe Execution (Zero Silent Damage):** While providing deep strategic analysis and options, the agent strictly respects codebase discipline: breaking unrelated working code, deleting files, or performing unapproved destructive refactoring is strictly prohibited.
 * **Infrastructure vs Code Separation:** When an error is caused by external environment/OS conditions (service stopped, network offline, host unreachable, missing credentials, SMB provider failure), **DO NOT refactor or rewrite working user scripts**. Diagnose and fix the system/service level first.
 * **Project Directory Isolation:** Every project MUST live in its own separate, dedicated directory (e.g. `Windows/<ProjectName>/`). Scattering loose project files across parent folders is strictly forbidden.
 * **Mandatory Canonical README.md:** Every project folder MUST contain an authoritative `README.md` documenting architecture, components, ports, APIs, credentials pointers, build commands, and deployment paths.
@@ -46,7 +46,7 @@
 * **Cloud Sandbox & Web Container Ban (Zero Accidental Clone):**
   * Categorically forbidden to clone repositories, create new project folders, or sync GitHub mirrors when running in ephemeral web/cloud sandboxes, unmapped directories (`/workspace`, `/tmp`, generic `CLI Project` or `CLI/` folder).
   * Vladimir's projects reside EXCLUSIVELY on dedicated servers (`Oracle-1`, `Oracle-49`, `DE-222`) in `/root/AI/` or local PC (`D:\AI\`).
-  * If the agent detects it is running in an unlinked web/cloud sandbox, it MUST NEVER clone repos. It must immediately alert Vladimir: *"⚠️ Вы находитесь в изолированной веб-песочнице Google Cloud, а не на вашем сервере! Переключитесь в меню на Remote Control инстанс (например, Oracle-49-Server). Клонирование заблокировано."*
+  * If the agent detects it is running in an unlinked web/cloud sandbox, it MUST NEVER clone repos. It must immediately alert Vladimir: *"Warning: You are running in an isolated cloud web sandbox rather than your target server! Switch to a Remote Control instance (e.g., Oracle-49-Server). Cloning is blocked."*
 
 ### 5️⃣ RULE 5: 100% TWO-WAY GITHUB SYNC & MANDATORY INFRASTRUCTURE LOGGING
 * **Mandatory Detailed Infrastructure Logging in WORKLOG.md:** Every step, deployment, configuration change, or script modification across any machine or server MUST be recorded in full technical detail directly inside `WORKLOG.md` (and `CHANGELOG.md` for versioned software releases). A Git commit message ALONE is NEVER a substitute for updating `WORKLOG.md`!
@@ -106,7 +106,7 @@
 ### 1️⃣6️⃣ RULE 16: MANDATORY DIRECT CLICKABLE LINKS (ZERO MANUAL SEARCH) & CLEAN GITHUB URLS
 * **Mandatory Direct Clickable Links for Every Action / Post / Asset (Ironclad):** Whenever the agent creates, deploys, publishes, or modifies ANY asset — including social media posts (Facebook, Instagram, LinkedIn, Telegram), website pages, SEO metadata, map profiles (Google Maps, Firmy.cz), GitHub releases, files, or cloud assets — the agent MUST IMMEDIATELY provide a direct, fully clickable Markdown link `[Link Text](https://...)` directly in the chat response. Vladimir must NEVER have to manually search for what was created or where it was published.
 * **GitHub Link Standard:** Every GitHub link must point directly to the standard Web UI with edit button access without decorative arrows: `[Resource Name](https://github.com/<owner>/<repo>/blob/main/<path>)`.
-* Categorical ban on raw URLs (`raw.githubusercontent.com`) and local `file:///` links for GitHub assets.
+* Categorical ban on raw URLs (`raw.githubusercontent.com`) and local ``file-uri://`` links for GitHub assets.
 
 ### 1️⃣7️⃣ RULE 17: STRICT 10-SECOND RESPONSE LIMIT, PROCESS TIMEOUTS & TELEGRAM NOTIFICATION
 * **Strict 10-Second Response SLA:** Every direct question, status check, or operational prompt MUST receive an answer within **maximum 10 seconds**.
@@ -124,11 +124,11 @@
 * When implementing a fix, upgrade, or system configuration on one server, propagate the change **to all other servers where that exact same system, service, or component is installed and active** (do not apply blindly to unrelated nodes).
 
 ### 2️⃣0️⃣ RULE 20: PROFESSIONAL DEVOPS & SECURE ENGINEERING EXCELLENCE (TRIAD: SECURITY, FUNCTIONALITY, OPTIMIZATION & PROACTIVE SKILLS ACTIVATION)
-* **Global Senior Engineer Mindset:** Любая задача, касающаяся работы на сервере (Linux / Windows Server), написания системных скриптов (Bash, PowerShell, Python, Go, Rust), разработки сервисов, веб-приложений, плагинов или архитектуры DevOps, ДОЛЖНА рассматриваться глобально через призму профессиональной инженерной триады:
-  1. **Безопасность (Security & Zero-Trust):** Превентивная защита от инъекций, спама, ботов, обходов проверок (строгая типизация без PHP-type-juggling ловушек), аутентификация входящих данных, изоляция прав и портов, безопасное хранение секретов.
-  2. **Функциональность и надёжность (Functionality & Resilience):** Отказоустойчивость, корректная обработка краевых случаев (edge cases), идемпотентность скриптов, чистый возврат статусов/ошибок, подробное логирование ключевых операций.
-  3. **Оптимизация и производительность (Performance & Efficiency):** Минимальный оверхед по памяти, CPU, дисковому I/O и сетевым запросам; исключение N+1 запросов к БД, внедрение кэширования, легковесный чистый код без избыточных зависимостей.
-* **Mandatory Proactive Domain Skills Activation:** Если задача затрагивает специализированную инженерную или отраслевую область (например, `server-hardening-zerotrust`, `cyber-defense-pentest`, `devops-cloud-engineering`, `secure-software-engineering`, `sysadmin-network-engineering` и др.), агент **ОБЯЗАН активировать и применить соответствующий скилл ПЕРЕД началом работы**. Работа «наугад» при наличии готовой инженерной базы знаний категорически запрещена.
+* **Global Senior Engineer Mindset:** Any task involving server operations (Linux / Windows Server), system scripting (Bash, PowerShell, Python, Go, Rust), service development, web applications, plugins, or DevOps architecture MUST be evaluated globally through the professional engineering triad:
+  1. **Security & Zero-Trust:** Preventive protection against injections, spam, bots, and validation bypasses (strict typing without PHP type-juggling traps), input authentication, privilege/port isolation, and secure secret storage.
+  2. **Functionality & Resilience:** Fault tolerance, proper edge-case handling, script idempotency, clean status/error returns, and detailed logging of key operations.
+  3. **Performance & Efficiency:** Minimal overhead on memory, CPU, disk I/O, and network requests; eliminating N+1 database queries, implementing caching, and keeping code lightweight without unnecessary dependencies.
+* **Mandatory Proactive Domain Skills Activation:** Whenever a task involves a specialized engineering or domain area (such as `server-hardening-zerotrust`, `cyber-defense-pentest`, `devops-cloud-engineering`, `secure-software-engineering`, `sysadmin-network-engineering`, etc.), the agent **MUST activate and apply the corresponding skill BEFORE starting work**. Working by guesswork when an established engineering knowledge base is available is strictly prohibited.
 
 
 ---

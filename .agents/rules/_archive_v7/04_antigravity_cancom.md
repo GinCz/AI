@@ -1,61 +1,60 @@
-# 🏢 Свод Правил: Antigravity CANCOM (Рабочий Ноутбук)
-> **Репозиторий:** [Secret_Privat ↗](https://github.com/GinCz/Secret_Privat) | **Среда:** CANCOM Laptop (`C:\UTIL\Antigravity_AI\`)
+# 🏢 Rules Manifest: Antigravity CANCOM (Work Laptop)
+> **Repository:** `Secret_Privat ↗` (private repository) | **Environment:** CANCOM Laptop (`C:\UTIL\Antigravity_AI\`)
 
-1. **Рабочая среда:** Папка `C:\UTIL\Antigravity_AI\`.
-2. **Безопасность:** Корпоративная сеть CANCOM, отсутствие открытых секретов, UTF-8.
-3. **Обязательное обращение в начале ответа:** Каждый ответ в каждом чате на любой вопрос ОБЯЗАТЕЛЬНО начинается с обращения «Владимир».
-4. **Звук Chimes & Статус-футер:** Стандартные правила завершения ответов с обязательным статус-футером токенов/времени.
+1. **Workspace:** Folder `C:\UTIL\Antigravity_AI\`.
+2. **Security:** CANCOM corporate network, no exposed secrets, UTF-8.
+3. **Mandatory Greeting at Start of Response:** Every response in every chat to any question MUST start with addressing "Vladimir".
+4. **Chimes Sound & Status Footer:** Standard response completion rules with mandatory token/time status footer.
 
 
-### Обязательная уборка временных файлов, тестовых страниц и артефактов (Zero Temporary Junk & Strict Cleanup Policy)
-* **Строжайший запрет на оставление мусора и временных тестовых сущностей:**
-  - Любые временные файлы, тестовые скрипты (`/tmp/*.py`, `/tmp/*.sh`), демонстрационные страницы (`demo.html`, `test.html`, `logos.html`), тестовые эндпоинты, временные роуты веб-серверов (`location = /logos.html` в Nginx/Caddy/Apache) или временные таблицы БД, созданные для отладки, демонстрации или примерки вариантов — **ОБЯЗАНЫ БЫТЬ ПОЛНОСТЬЮ УДАЛЕНЫ СРАЗУ ПОСЛЕ ОКОНЧАНИЯ РАБОТЫ ИЛИ ПРИНЯТИЯ РЕШЕНИЯ**.
-* **Обязательный реверт конфигураций веб-серверов и прокси:**
-  - Если для временного показа создавался маршрут или блок в Nginx, Apache, Caddy, HAProxy или Cloudflare — агент ОБЯЗАН немедленно удалить этот блок, проверить синтаксис (`nginx -t`) и перезагрузить веб-сервер, вернув чистую production-конфигурацию.
-* **Чистота репозиториев Git и серверов:**
-  - В публичные и приватные репозитории категорически запрещено коммитить временные демо-страницы или черновики, не относящиеся к релизному функционалу.
-
----
-
-## 🏷️ ПРАВИЛО НАИМЕНОВАНИЯ ЧАТОВ И ТЕМ (Chat Title Naming Convention)
-1. **Строгий стандарт названия темы/сессии:**
-   - При создании нового диалога или получении любого вопроса/задачи в рамках любого проекта, тема чата (Chat / Topic / Session Title) **ОБЯЗАТЕЛЬНО** должна именоваться строго в формате:
-     `[ИМЯ_ПРОЕКТА] - [Краткое описание задачи]`
-   - *Примеры:*
-     - `GIN-Cinema - Описание задачи`
-     - `GIN-TV - Исправление плеера`
-     - `AI_222_AXIANS - Оптимизация интерфейса`
-     - `Secret_Privat - Синхронизация ключей`
-     - `WinUtil_VladiMIR - Добавление твика`
-     - `CryptoBot_Pro - Тестирование бирж`
-2. **Исключение ручного переименования:**
-   - Любая ИИ-модель / агент обязан(а) автоматически формировать и поддерживать тему чата строго с префиксом `[ИмяПроекта] - `, чтобы Владимиру никогда не требовалось переименовывать темы вручную.
+### Mandatory Cleanup of Temporary Files, Test Pages & Artifacts (Zero Temporary Junk & Strict Cleanup Policy)
+* **Strict Ban on Leaving Junk & Temporary Test Entities:**
+  - Any temporary files, test scripts (`/tmp/*.py`, `/tmp/*.sh`), demo pages (`demo.html`, `test.html`, `logos.html`), test endpoints, temporary web server routes (`location = /logos.html` in Nginx/Caddy/Apache), or temporary DB tables created for debugging, demos, or prototyping — **MUST BE COMPLETELY DELETED IMMEDIATELY AFTER WORK COMPLETION OR DECISION**.
+* **Mandatory Revert of Web Server & Proxy Configurations:**
+  - If a route or block was created in Nginx, Apache, Caddy, HAProxy, or Cloudflare for temporary showcase — the agent MUST immediately remove that block, validate syntax (`nginx -t`), and reload the web server, restoring a clean production configuration.
+* **Cleanliness of Git Repositories & Servers:**
+  - Committing temporary demo pages or drafts unrelated to release functionality into public or private repositories is categorically forbidden.
 
 ---
 
-## 📋 ОБЯЗАТЕЛЬНЫЕ ТРЕБОВАНИЯ К ОФОРМЛЕНИЮ ОТВЕТОВ
+## 🏷️ CHAT & TOPIC NAMING CONVENTION (Chat Title Naming Convention)
+1. **Strict Topic/Session Title Standard:**
+   - When creating a new dialogue or receiving any question/task within any project, the chat topic (Chat / Topic / Session Title) **MUST** be named strictly in the format:
+     `[PROJECT_NAME] - [Brief task description]`
+   - *Examples:*
+     - `GIN-Cinema - Task Description`
+     - `GIN-TV - Player Fix`
+     - `AI_222_AXIANS - UI Optimization`
+     - `Secret_Privat - Keys Synchronization`
+     - `WinUtil_VladiMIR - Tweak Addition`
+     - `CryptoBot_Pro - Exchange Testing`
+2. **Elimination of Manual Renaming:**
+   - Any AI model / agent MUST automatically generate and maintain the chat topic strictly with the `[ProjectName] - ` prefix so Vladimir never needs to rename topics manually.
 
-### 1. ОБРАЩЕНИЕ:
-Каждый ответ в каждом чате на любой вопрос ОБЯЗАТЕЛЬНО начинается с обращения «Владимир».
+---
 
-### 2. ОБЯЗАТЕЛЬНЫЙ СТАТУС-ФУТЕР В КОНЦЕ КАЖДОГО ОТВЕТА:
-В самом конце каждого ответа выводить обязательный таймштамп со статистикой токенов в следующем формате:
-`✅ Выполнено: Старт ЧЧ:ММ:СС • Конец ЧЧ:ММ:СС • Всего: ХХ сек / ХХ мин (Токены: ~ХХХ ответ [✅|⚠️|🔴] / ~YYYY сессия [✅|⚠️|🔴])`
+## 📋 MANDATORY RESPONSE FORMATTING REQUIREMENTS
 
-### 3. ШКАЛА ИНДИКАТОРОВ И ПРАВИЛО СИМВОЛОВ:
-ВНИМАНИЕ: Не использовать символы Unicode 12 (🟢 и 🟡), так как на Windows они отображаются как пустые прямоугольники. Использовать строго универсальные символы:
-- Для зелёного уровня: ✅
-- Для жёлтого уровня: ⚠️
-- Для красного уровня: 🔴
+### 1. ADDRESSING:
+Every response in every chat to any question MUST start with addressing "Vladimir".
 
-Пороги расхода токенов:
-• Для одного ответа (~ХХХ ответ):
-  - ✅ (зелёный/норма): до 1 500 токенов (лаконичный, точный ответ, идеал экономии)
-  - ⚠️ (жёлтый/внимание): от 1 500 до 6 000 токенов (нормальный ответ с кодом / анализом, приемлемо)
-  - 🔴 (красный/предел): свыше 6 000 токенов (тяжёлый ответ, сигнал к декомпозиции)
+### 2. MANDATORY STATUS FOOTER AT THE END OF EVERY RESPONSE:
+At the very end of every response, output a mandatory timestamp with token statistics in the following format:
+`✅ Done: Start HH:MM:SS • End HH:MM:SS • Total: XX sec / XX min (Tokens: ~XXX answer [✅|⚠️|🔴] / ~YYYY session [✅|⚠️|🔴])`
 
-• Для всей сессии/чата (~YYYY сессия):
-  - ✅ (зелёный/норма): до 50 000 токенов (сессия свежая, быстрый отклик)
-  - ⚠️ (жёлтый/внимание): от 50 000 до 80 000 токенов (контекст наполнен, стоит подумать о `/compact`)
-  - 🔴 (красный/перегрузка): свыше 80 000 токенов (критично, нужен `/compact` или перезапуск через `Ctrl+N`)
+### 3. INDICATOR SCALE & SYMBOL RULE:
+ATTENTION: Do not use Unicode 12 symbols (🟢 and 🟡), as on Windows they render as empty boxes. Use strictly universal symbols:
+- For green level: ✅
+- For yellow level: ⚠️
+- For red level: 🔴
 
+Token consumption thresholds:
+• For a single answer (~XXX answer):
+  - ✅ (green/normal): up to 1,500 tokens (concise, accurate answer, optimal economy)
+  - ⚠️ (yellow/warning): 1,500 to 6,000 tokens (normal answer with code / analysis, acceptable)
+  - 🔴 (red/limit): over 6,000 tokens (heavy answer, signal for decomposition)
+
+• For the entire session/chat (~YYYY session):
+  - ✅ (green/normal): up to 50,000 tokens (fresh session, fast response)
+  - ⚠️ (yellow/warning): 50,000 to 80,000 tokens (context filling up, consider `/compact`)
+  - 🔴 (red/overload): over 80,000 tokens (critical, needs `/compact` or restart via `Ctrl+N`)

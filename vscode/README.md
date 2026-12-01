@@ -2,7 +2,7 @@
 
 > **Production setup guide for VS Code, Continue.dev, GitHub Copilot, Remote-SSH, and high-performance free LLM APIs on Windows, macOS, and Linux.**
 > 
-> *Repository:* [GitHub: AI/vscode ↗](https://github.com/GinCz/AI/tree/main/vscode) | *Author:* [Vladimir Bulantsev (GinCz) ↗](https://github.com/GinCz) | *Version:* v2026-09-04
+> *Repository:* [GitHub: AI/vscode ↗](https://github.com/GinCz/AI-public/tree/main/vscode) | *Author:* [Vladimir Bulantsev (GinCz) ↗](https://github.com/GinCz) | *Version:* v2026-09-04
 
 ---
 

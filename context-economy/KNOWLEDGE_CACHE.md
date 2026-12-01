@@ -1,7 +1,7 @@
 # 🧠 Knowledge Cache Architecture
 
 > **A unified local knowledge database for AI coding agents combining Jira, Confluence, and NotebookLM (Gemini) data.**
-> 🔗 Repository: [GitHub: AI/context-economy ↗](https://github.com/GinCz/AI/tree/main/context-economy) | Author: [GinCz ↗](https://github.com/GinCz)
+> 🔗 Repository: [GitHub: AI/context-economy ↗](https://github.com/GinCz/AI-public/tree/main/context-economy) | Author: [GinCz ↗](https://github.com/GinCz)
 
 ---
 

@@ -61,11 +61,11 @@
   `powershell -c "(New-Object Media.SoundPlayer 'C:\Windows\Media\chimes.wav').Play()"`
 * **Linux Server Agents (`Oracle-1`, `Oracle-49`, `DE-222`):**
   Upon delivering the final response (and when 0 background tasks remain), trigger the completion alert:
-  `bash /root/.AI/GitHub/Secret_Privat/scripts/play_done_sound.sh || printf '\a\e]9;✅ Anti-Gravity: Готово!\e\\'`
+  `bash scripts/play_done_sound.sh || printf '\a\e]9;✅ Anti-Gravity: Done!\e\\'`
   This transmits the ASCII bell (`\a`) and OSC-9 notification sequence through the SSH/terminal connection directly to Vladimir's Windows PC, playing the audible notification chime on his computer.
 
 ### 7️⃣ AUTOMATED GMAIL JOB REJECTION PURGE
-* When triggered by "почисти мою почту от отказов о работе" or similar, execute the automated Gmail purge workflow for Vladimir (`gin.vladimir@gmail.com`).
+* When triggered by "clean my inbox of job rejections" or similar requests, execute the automated Gmail purge workflow for Vladimir (`gin.vladimir@gmail.com`).
 * Adhere strictly to filtering and search conditions defined in the GitHub repository (`gmail-job-cleaner`), moving matching rejection emails safely to Trash.
 
 ### 8️⃣ MANDATORY CLOUDFLARE DNS AUDIT
@@ -90,8 +90,8 @@
 * **Mandatory Live TV OSD Screen Logging:** Every update, APK deployment, configuration change, diagnostic check, or maintenance task executed on an Android TV or TV-Box (via GIN-Remote, ADB, or automation scripts) MUST transmit every action in real time to the TV screen log (`log_tv` via GIN-Bridge TCP socket `127.0.0.1:17001` format: `CMD <DEVICE_ID> KEY <MSG>\n`). The user on the TV must see live progress.
 * **Categorical Ban on Autonomous Device Reboot:** Agents, LLMs, and automated scripts are CATEGORICALLY FORBIDDEN from executing automatic reboots (`adb reboot`, `su -c reboot`, broadcast intents, or shell commands).
 * **Mandatory Final Status & Explicit Manual Reboot Notice:** Any update or configuration session on an Android TV/Box MUST conclude with an explicit final status message displayed in the TV screen log AND in the chat:
-  - If a system reboot is REQUIRED to apply changes: state clearly: `⚠️ Все готово! Требуется вручную перезагрузить устройство пультом.` (leaving the reboot strictly to the user via remote control).
-  - If a system reboot is NOT required: state clearly: `✅ Все готово! Перезагрузка не требуется.`
+  - If a system reboot is REQUIRED to apply changes: state clearly: `⚠️ All set! Please manually reboot the device using the remote control.` (leaving the reboot strictly to the user via remote control).
+  - If a system reboot is NOT required: state clearly: `✅ All set! No reboot required.`
 * **Mandatory Default Debloat on ALL TV Devices (Ironclad Rule):**
   Whenever configuring or optimizing ANY Smart TV, TV-Box, or TV-Stick, the agent MUST unconditionally execute:
   1. **Stock Launcher & Chromecast Built-in Safety Invariant (Never Freeze on Smart TVs):**
@@ -157,5 +157,5 @@
 * **Mandatory Companion ZIP Archive for EVERY Version:**
   Because GitHub Web UI right-click ("Save link as...") downloads the HTML preview page instead of the script, strips CRLF line endings, or triggers browser `.txt` extension renaming and Windows SmartScreen blocks, **EVERY versioned `.cmd` file in `versions/` (`<AppName>_vXXX.cmd`) MUST have a corresponding companion ZIP archive (`<AppName>_vXXX.zip`)** containing that exact script in pristine Windows CRLF (`\r\n`) encoding.
 * **Mandatory ZIP Download Link in `README.md`:** The root `README.md` of every CMD project must explicitly document:
-  1. Safe ZIP download link: `[Скачать ZIP-архив vXXX](versions/<AppName>_vXXX.zip)` as the primary safe download method to avoid HTML corruption.
+  1. Safe ZIP download link: ```Download ZIP archive vXXX` (`versions/<AppName>_vXXX.zip`)`` as the primary safe download method to avoid HTML corruption.
   2. 1-click PowerShell launcher: `powershell -ep bypass -c "iwr -useb <url> -OutFile <file>; .\<file>"`.

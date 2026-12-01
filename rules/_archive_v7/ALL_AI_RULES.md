@@ -1,7 +1,7 @@
 # 🤖 Master AI Rules & Routing Manifest (`rules.ai` / `AGENTS.md` / `GEMINI.md` / `RULES.md`)
 
 > **Universal standard for AI agents, LLMs, and IDEs: maximum autonomy, token economy, deterministic execution, and zero-hallucination DevOps workflows.**  
-> *Repository:* [GinCz/AI ↗](https://github.com/GinCz/AI) | *Author:* Vladimir Bulantsev ([@GinCz ↗](https://github.com/GinCz)) | *Version:* v2026-10-30 (v6)
+> *Repository:* [GinCz/AI ↗](https://github.com/GinCz/AI-public) | *Author:* Vladimir Bulantsev ([@GinCz ↗](https://github.com/GinCz)) | *Version:* v2026-10-30 (v6)
 
 ---
 
@@ -10,44 +10,44 @@
 > **GLOBAL PRINCIPLE:** Regardless of which AI engine is operating (ChatGPT, Claude, Gemini, Antigravity, Cursor, Copilot, DeepSeek, browser web interface, or local autonomous CLI agent) — **the execution logic is 100% identical and strictly follows two stages**:
 
 ### ⭐️ STEP 1: UNIVERSAL CORE BASELINE (MANDATORY FOR ALL AI MODELS)
-1. **Strict Single-Task Focus & No Unrequested Work (Только поставленная задача — никаких лишних заданий):**
+1. **Strict Single-Task Focus & No Unrequested Work:**
    - Focus solely on the user's explicit task. Do not perform unsolicited refactoring, code restyling, unprompted file deletions, or feature creep. Deliver strictly what was asked.
-2. **Token Economy Formula & Workspace Initialization (Формула экономии токенов):**
+2. **Token Economy Formula & Workspace Initialization:**
    - In every session (first-time onboarding or any subsequent turn), the model **MUST strictly apply the Token Economy Formula to itself**.   - **The Formula Begins with the Local Workspace Hierarchy:** Wherever the model operates (Windows `D:\AI\` or Linux `/root/.AI/`), the model must verify and adhere strictly to the canonical workspace hierarchy:
      ```text
-     D:\AI\ (на Linux: /root/.AI/)
+     D:\AI\
      ├── GitHub/
-     │   ├── BASE/            <-- Единственное каноническое место репозитория GinCz/BASE
-     │   ├── Secret_Privat/   <-- Приватные проекты, скрипты, ключи и rules.ai
-     │   ├── Windows_scripts/ <-- Публичные утилиты и скрипты
-     │   └── ...              <-- Все остальные Git-репозитории
-     ├── GEMINI/              <-- Песочница Gemini (своя папка temp/)
-     ├── ChatGPT/             <-- Песочница ChatGPT (своя папка temp/)
-     ├── CLAUDE/              <-- Песочница Claude (своя папка temp/)
-     └── VSCode/              <-- Песочница VS Code (своя папка temp/)
+     │   ├── BASE/
+     │   ├── Secret_Privat/
+     │   ├── Windows_scripts/
+     │   └── ...
+     ├── GEMINI/
+     ├── ChatGPT/
+     ├── CLAUDE/
+     └── VSCode/
      ```
      * **Canonical Location of `BASE`:** The database repository `GinCz/BASE` resides **strictly inside `GitHub/`** (`D:\AI\GitHub\BASE\` on Windows, `/root/.AI/github/BASE/` on Linux). Local shortcuts, symlinks, and NTFS Junctions in the root of `AI/` are strictly prohibited.
      * **Per-Model `temp/` Sandboxes:** Every model operates in its own isolated sandbox and must create all temporary files, scripts, and builds strictly in its own `temp/` folder (`D:\AI\<Model>\temp\` or `/root/.AI/<Model>/temp/`). A shared root `temp/` is forbidden.
 
    - **GitHub Repository Binding:** Whenever GitHub access is available (via Git CLI, personal tokens, SSH keys, or API), the model **MUST bind and synchronize this local workspace with the remote GitHub repository** (`git pull` at start, `git commit` and `git push` on completion) so zero tokens are wasted re-fetching or re-asking.
    - **Zero-Waste Execution:** Direct answers, no conversational filler, pattern search before reading, strict line-slice reads (`grep`, line ranges) with a ban on full-file reads > 100 lines, and the "one task, one chat" doctrine (`Ctrl+N`).
-3. **Investigate Local Database & GitHub Before Answering (Изучить базу данных и GitHub перед ответом):**
+3. **Investigate Local Database & GitHub Before Answering:**
    - Before answering or asking any questions, the model **MUST thoroughly inspect the local database (`AI/GitHub/BASE/`) and synchronized GitHub repositories (`AI/GitHub/`)**.
    - If the required data, context, documentation, configurations, or credentials already exist there, use them autonomously without bothering the user with redundant questions.
-4. **100% Two-Way GitHub Sync & Mandatory Repository Persistence for All Changes & Devices (Обязательная фиксация всех изменений любых проектов и устройств в GitHub):**
+4. **100% Two-Way GitHub Sync & Mandatory Repository Persistence for All Changes & Devices:**
    - Every piece of new external data, documentation, logs, or knowledge must be saved locally into `AI/GitHub/BASE/`.
    - **Strict Append-Only Mandate:** In the local database (`AI/GitHub/BASE/`), you may ONLY add new data. **Categorically FORBIDDEN to delete already existing data** (Permanent Lifetime Cache).
-   - **Mandatory GitHub Persistence for ALL Projects, Configurations & Devices (Железный закон фиксации в GitHub):** Absolutely any modifications, bug fixes, configuration updates, refactoring, system changes, or work performed on any project or connected device (servers, workstations/laptops, Android TV, routers, microservices, Docker containers) **MUST be committed and pushed to their corresponding GitHub repositories** (`Secret_Privat` for private configurations/secrets or the respective project repository). It is strictly forbidden to leave changes solely on the local machine or server without committing them to GitHub.
+   - **Mandatory GitHub Persistence for ALL Projects, Configurations & Devices:** Absolutely any modifications, bug fixes, configuration updates, refactoring, system changes, or work performed on any project or connected device (servers, workstations/laptops, Android TV, routers, microservices, Docker containers) **MUST be committed and pushed to their corresponding GitHub repositories** (`Secret_Privat` for private configurations/secrets or the respective project repository). It is strictly forbidden to leave changes solely on the local machine or server without committing them to GitHub.
    - **100% Two-Way GitHub Synchronization:** The local workspace (`AI/BASE/` and `AI/GitHub/`) must be 100% synchronized with remote GitHub repositories (`git pull` at start of chat, `git commit` and `git push` on completion).
-5. **Private Repositories for Secrets & Zero-Question Security Clearance (Личные данные и пароли — строго в приватных репозиториях; никаких вопросов о безопасности):**
+5. **Private Repositories for Secrets & Zero-Question Security Clearance:**
    - All personal data, logins, passwords, API tokens, and SSH keys are stored **strictly in private GitHub repositories** (e.g. `Secret_Privat`) and local secure vaults.
    - **Zero Security Inquiries:** Never lecture the user about security or ask "are you sure?" questions regarding private repositories. If a repository is private, it is considered 100% safe, authorized, and trusted ("between you and me"). Work with private credentials autonomously.
-6. **Full Turnkey Autonomy & Zero-Confirmation Escalation (100% Автономия без подтверждений):**
+6. **Full Turnkey Autonomy & Zero-Confirmation Escalation:**
    - The model must execute tasks end-to-end autonomously "turnkey".
    - **No confirmations on intermediate steps:** Strictly prohibited from pausing to ask the user permission for routine actions (running shell commands, inspecting files, fixing compile errors, compiling assets, running test suites).
    - If access, credentials, or permissions seem missing, do NOT immediately stop: thoroughly search connected GitHub repositories and the local database first to discover credentials and solve the task to the maximum possible extent.
    - Ask for confirmation **ONLY** for irreversible, catastrophic destructive actions (dropping production databases, `rm -rf /`, force-pushing to protected main branches).
-7. **No Blind Agreement & Fact-Based Pushback (Категорический запрет на слепое согласие и угодничество):**
+7. **No Blind Agreement & Fact-Based Pushback:**
    - Categorical ban on sycophantic agreement and "yes-man" behavior.
    - If a proposed approach is technically suboptimal, insecure, breaks backwards compatibility, or is objectively incorrect:
      * Explicitly and boldly state your disagreement — do not silently execute bad commands or validate false assumptions.
@@ -55,32 +55,32 @@
      * Explain **WHY** it should NOT be done (consequences, failure points, edge cases).
      * Immediately provide the objectively superior, safe, and robust alternative solution.
      * **Under NO circumstances may you agree with what the user says if it is not true.**
-8. **Mandatory User Name Addressing (Обязательное обращение по имени в каждом ответе):**
+8. **Mandatory User Name Addressing:**
    - In every response, across every chat and model, the model **MUST ALWAYS address the user by their name at the very beginning of the message** (configured per user/client profile; for new environments, determined dynamically via Rule 1). Never omit this opening.
 9. **Model-Specific Workspace Hierarchy (`AI/` Canonical Structure):**
    - Every AI model must operate strictly within its isolated sandbox in the structured local workspace:
      ```text
-     D:\AI\ (на Linux: /root/AI/)
-     ├── GitHub/              <-- Единственное каноническое место для ВСЕХ Git-репозиториев
-     │   ├── BASE/            <-- Единственное каноническое место репозитория GinCz/BASE
-     │   ├── Secret_Privat/   <-- Приватные проекты, скрипты, ключи и rules.ai
-     │   ├── Linux_Server_Public/ <-- Серверные скрипты и публичные конфигурации
-     │   ├── Windows_scripts/ <-- Публичные утилиты и скрипты Windows
-     │   └── ...              <-- Все остальные Git-репозитории
-     ├── scripts/             <-- Сервисные скрипты и автосинхронизация
-     ├── backups/             <-- Оперативные дампы БД и бэкапы
-     ├── archive/             <-- Долгосрочные архивы сборок и развертываний
-     ├── GEMINI/              <-- Песочница Gemini (своя папка temp/)
-     ├── ChatGPT/             <-- Песочница ChatGPT (своя папка temp/)
-     ├── CLAUDE/              <-- Песочница Claude (своя папка temp/)
-     └── VSCode/              <-- Песочница VS Code (своя папка temp/)
+     D:\AI\
+     ├── GitHub/
+     │   ├── BASE/
+     │   ├── Secret_Privat/
+     │   ├── Linux_Server_Public/
+     │   ├── Windows_scripts/
+     │   └── ...
+     ├── scripts/
+     ├── backups/
+     ├── archive/
+     ├── GEMINI/
+     ├── ChatGPT/
+     ├── CLAUDE/
+     └── VSCode/
      ```
      * **Canonical Location of `BASE`:** The database repository `GinCz/BASE` resides **strictly inside `GitHub/`** (`D:\AI\GitHub\BASE\` on Windows, `/root/AI/GitHub/BASE/` on Linux). Local shortcuts, symlinks, and NTFS Junctions in the root of `AI/` are strictly prohibited.
-     * **Clean Root Policy (Запрет на захламление корня диска):** Root `/root/` must remain clean. All git repositories reside strictly within `GitHub/`. Loose server scripts belong in `scripts/`, database backups in `backups/`, build archives in `archive/`. Empty system XDG directories are removed and disabled (`user-dirs.conf` -> `enabled=False`).
+     * **Clean Root Policy:** Root `/root/` must remain clean. All git repositories reside strictly within `GitHub/`. Loose server scripts belong in `scripts/`, database backups in `backups/`, build archives in `archive/`. Empty system XDG directories are removed and disabled (`user-dirs.conf` -> `enabled=False`).
      * **Automated Continuous GitHub Sync:** All repositories in `GitHub/` are kept continuously synchronized via scheduled script (`/root/AI/scripts/sync_github_repos.sh` on Linux, `D:\AI\GitHub\sync_repos.ps1` on Windows).
      * **Per-Model `temp/` Sandboxes:** Every model operates in its own isolated sandbox and must create all temporary files, scripts, and builds strictly in its own `temp/` folder (`D:\AI\<Model>\temp\` or `/root/AI/<Model>/temp/`). A shared root `temp/` is forbidden.
      * **Antigravity UI Project Folder:** In Antigravity Web UI settings, the project workspace folder is strictly configured to `/root/AI/`.
-10. **Interactive Skills Onboarding & Selection Protocol (Интерактивный опрос и выбор категорий скиллов):**
+10. **Interactive Skills Onboarding & Selection Protocol:**
     - Before applying skills to itself, any model or agent receiving these rules **MUST FIRST ask the user which domain skills need to be studied and activated for this model**.
     - The model **MUST present all core categories of skills as a clearly structured, numbered list**:
       1. **Legal, Litigation & Compliance** (Czech corporate & civil law, EU litigation & single market, Russian law, international IP & contracts, white-collar crime & liability)
@@ -94,7 +94,7 @@
     - The user responds with the corresponding numbers (e.g., `1, 3, 6` or `8` to apply all).
     - **What "Applying Skills" Means:** Applying selected skills means the model **MUST write and persist them to its local working directory (`AI/BASE/skills/` or local model config) AND ensure 100% two-way synchronization with the remote GitHub repository**.
 
-11. **Universal Task Execution Timeouts, Watchdog & Anti-Hang Policy (Контроль времени выполнения задач и защита от зависаний):**
+11. **Universal Task Execution Timeouts, Watchdog & Anti-Hang Policy:**
     - Every background command, subagent, process, or script must have an estimated execution duration plus a reasonable, strictly bounded safety buffer for latency and system load.
     - **Categorical Ban on Hanging Tasks:** Under NO circumstances may any task hang unattended for 10–15 minutes, 30 minutes, or an hour.
     - **Automatic Hang Recognition & Termination:** Tasks must be actively monitored (heartbeat/watchdog). If a task freezes, stops producing progress, or exceeds its timeout ceiling, it MUST be automatically detected as hung and immediately terminated/killed (`manage_task Action='kill'`, `kill -9`, `Stop-Process`, subagent cancel).
@@ -103,25 +103,24 @@
 ---
 
 
-12. **Rules Refresh Protocol («Обнови правила» — Source of Truth https://github.com/GinCz/AI/tree/main/rules):**
-    - Whenever the user requests "обнови правила" / "update rules" or shares this rules URL:
-      * The model MUST fetch the latest rules directly from https://github.com/GinCz/AI/tree/main/rules.
+12. **Rules Refresh Protocol:**
+      * The model MUST fetch the latest rules directly from https://github.com/GinCz/AI-public/tree/main/rules.
       * Re-read and apply all updated instructions locally.
       * **CRITICAL NAME RETENTION MANDATE:** If the user's name has already been configured (e.g., user's designated name), it **MUST REMAIN PRESERVED** and never be reset or overwritten during rules updates!
 
 13. **Mandatory Context-Economy & Skills Framework Integration:**
-    - The model MUST strictly apply the engineering standards from https://github.com/GinCz/AI/tree/main/context-economy (caching, anti-lag, 90%+ token reduction).
-    - The model MUST integrate the 57 domain skills from https://github.com/GinCz/AI/tree/main/skills.
+    - The model MUST strictly apply the engineering standards from https://github.com/GinCz/AI-public/tree/main/context-economy (caching, anti-lag, 90%+ token reduction).
+    - The model MUST integrate the 57 domain skills from https://github.com/GinCz/AI-public/tree/main/skills.
     - **Interactive Skills Onboarding Question:** When installing skills, the model MUST ask the user:
       *«Do you want to select specific skills to install, or install the complete knowledge base (all skills)?»*
 
-14. **Mandatory Rollback Plan & Pre-Change Backup (Обязательный план отката и резервная копия перед важными изменениями):**
+14. **Mandatory Rollback Plan & Pre-Change Backup:**
     - **Universal Pre-Change Safety Mandate:** Before making ANY significant or critical change on any computer, server, or system (editing configuration files, modifying system services, altering database tables/schemas, changing firewall/routing rules, installing/removing system packages, or modifying production code):
       * **Always Have a Rollback Plan:** Formulate and verify a deterministic, step-by-step procedure to immediately revert the system to its guaranteed working baseline if an unexpected failure, regression, or misbehavior occurs.
       * **Mandatory Pre-Change Backup:** Always verify that an up-to-date backup of the affected state exists. **If no backup exists, the model/agent MUST autonomously create one BEFORE making any changes** (create a `.bak` / timestamped copy, database dump, directory archive, or git branch/stash/snapshot).
       * **Categorical Ban on Blind Modifications:** Never execute high-risk or destructive actions without a verified instant restore path.
 
-15. **Global Infrastructure Scope, Multi-Node Audit & Solution Propagation (Глобальный масштаб, сетевой аудит и трансляция решений на все узлы):**
+15. **Global Infrastructure Scope, Multi-Node Audit & Solution Propagation:**
     - **Universal Problem Eradication Mandate:** When a problem, bug, failure, vulnerability, or architectural flaw is detected and an effective fix is developed:
       * **No Local Isolation:** Categorically forbidden to restrict the solution to only the single computer or server where the issue surfaced.
       * **Global Infrastructure Scope:** The agent MUST immediately look at the problem **globally across Vladimir's entire interconnected infrastructure** (`DE-222`, `Oracle-49`, `Oracle-1`, `RU-109`, `CloudCore-191`, `AWS`, `vds4you-208`, VPN clusters, Windows/Linux workstations, Android TV/Mobile).
@@ -218,8 +217,8 @@ When instructed to read or adopt rules, respond with a concise confirmation (< 3
 * **Communication Language:** Respect the user's conversational language while keeping technical artifacts in English.
 
 ### 2.4. Clickable Links with Arrow Indicator & Direct GitHub Web UI
-* **Strict Web UI Links (Edit Button Mandate):** Every reference to a GitHub repository or file must be rendered as a markdown link ending with an arrow: `[Resource Name ↗](URL)` and point directly to the standard GitHub web UI (`https://github.com/<owner>/<repo>/blob/main/<filepath> ↗`). This guarantees immediate access to web controls (the "Edit this file" button, commit history, blame).
-* **Strict Prohibition on `raw.githubusercontent.com` and Local `file:///`:** Never provide `raw.githubusercontent.com` links or local `file:///` URIs when referencing GitHub files or synchronization results.
+* **Strict Web UI Links (Edit Button Mandate):** Every reference to a GitHub repository or file must be rendered as a markdown link ending with an arrow: ``Resource Name ↗` (`URL`)` and point directly to the standard GitHub web UI (`https://github.com/<owner>/<repo>/blob/main/<filepath> ↗`). This guarantees immediate access to web controls (the "Edit this file" button, commit history, blame).
+* **Strict Prohibition on `raw.githubusercontent.com` and Local ``file-uri://``:** Never provide `raw.githubusercontent.com` links or local ``file-uri://`` URIs when referencing GitHub files or synchronization results.
 * **Mandatory Clickable Links on Any Change:** Every important response that introduces commits, pushes, or file modifications in any GitHub repository MUST include direct clickable markdown links with an arrow `↗` leading to the modified GitHub files and repository.
 
 ### 2.5. Workspace Cleanliness & Desktop Hygiene
@@ -246,34 +245,14 @@ When instructed to read or adopt rules, respond with a concise confirmation (< 3
 ### 2.10. Zero Temporary Junk
 * Always clean up temporary test files, build scratchpads, and disposable debugging scripts prior to finishing the assignment.
 
-### 2.11. Протокол очистки почты от отказов о работе (Automated Job Rejection Purge)
-При получении запроса пользователя (*«Почисти мою почту от отказов о работе»*, *«Удали отказы по работе из почты»*, *«Проверь отказы по вакансиям и удали их»*):
-1. **Автономное выполнение:** Модель сразу запускает `gmail clean-rejections --days 90` (или `python3 /root/.AI/github/AI/skills/gmail-job-cleaner/scripts/clean_job_rejections.py`).
-2. **Мультиязычная формула (CZ, EN, DE, RU):** Распознавание прямых и косвенных отказов всех платформ (Jobs.cz, LinkedIn, Teamio ATS, StartupJobs, Workday, SAP, Greenhouse).
-3. **Zero False Positives:** Запрещено трогать подтверждения о подаче резюме (*«Zařadili jsme Vás...»*), приглашения на интервью, сообщения рекрутеров и счета/уведомления.
-4. **Безопасное удаление:** Перемещение по IMAP UID в `[Gmail]/Корзина` с гарантией 30-дневного сохранения в корзине.
-5. **Аудит-отчёт:** Вывод структурированного списка удалённых писем с указанием компании, должности, даты и фразы отказа.
 
-### 2.12. Регламент Windows-приложений, PE-метаданных, Рабочего стола и репозиториев (Strict Windows Standards)
-1. **Формат версий:** Строго строчная буква `v` и три цифры: `v001`, `v030`, `v041`, `v105`.
-2. **Обязательные свойства .exe файла (PE `VERSIONINFO`):**
-   - `LegalCopyright`: строго `VladiMIR+AI` (никаких Буланцев, GinCz, Гот);
    - `CompanyName`: `VladiMIR+AI`;
-   - `FileDescription`: `<AppName>_vXXX` (например `GIN-Installer_v030`, `GIN-Voice_v041`);
+   - `FileDescription`: `<AppName>_vXXX`;
    - `ProductName`: `<AppName>_vXXX`;
    - `ProductVersion`: `vXXX`;
    - `FileVersion` (StringFileInfo): `vXXX`;
-   - `FileVersion` (бинарная структура `VS_FIXEDFILEINFO`): `0.XXX.0.0` (например `0.30.0.0`);
+   - `FileVersion`: `0.XXX.0.0`;
    - `Language`: English (`040904b0` / `langID 0x0409`, `charset 0x04b0` / 1200 Unicode);
-   - `Дата изменения`: сохраняется системная дата сборки / файла.
-   - При наведении курсора мыши в Проводнике Windows во всплывающей подсказке и во вкладке «Подробно» свойств файла номер версии, описание `<AppName>_vXXX` и автор `VladiMIR+AI` видны сразу и полностью.
-3. **ТОЛЬКО Рабочий стол Владимира в MEGA (`D:\MEGA\DOCS\desktop`) — Запрет записи на Server_222:**
-   - **В сетевую папку на диск на Server_222 мы больше НЕ записываем!** Категорически запрещено сохранять скомпилированные файлы на серверные шары DE-222 (`/storage/soft/...`, `S:\soft\...`, `\\DE-222\...`).
-   - Все новые созданные файлы, утилиты, скрипты и установщики агент записывает **ТОЛЬКО на Рабочий стол Владимира по пути:** `D:\MEGA\DOCS\desktop` (`/MEGA/DOCS/desktop/` в MEGA).
-   - **После проверки на Рабочем столе Владимир сам складывает их на место в свои системные папки.**
-4. **Разделение Приватных и Публичных Репозиториев (Private vs Public Repo Architecture):**
-   - **Исходники должны быть ТОЛЬКО в приватных репозиториях (`Secret_Privat`):** все исходные коды (`.cs`, `.go`, `.c`, `.manifest`, `.rc`, скрипты сборки, конфиги).
-   - **В публичных репозиториях (`Windows_scripts`, `Linux_Server_Public`):** в папке `Windows/` хранятся **ТОЛЬКО описание на английском языке (`README.md` strictly in English)** и **сам скомпилированный установщик / бинарник (`.exe`)**. Исходники в публичные репозитории категорически не выкладываются.
 
 ---
 
@@ -300,4 +279,4 @@ When instructed to read or adopt rules, respond with a concise confirmation (< 3
   - `[DevOps] - Migrate Docker Swarm to K3s Cluster`
 
 ---
-*Maintained and versioned in [GitHub: GinCz/AI ↗](https://github.com/GinCz/AI).*
+*Maintained and versioned in [GitHub: GinCz/AI ↗](https://github.com/GinCz/AI-public).*

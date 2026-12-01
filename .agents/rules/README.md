@@ -1,7 +1,7 @@
 # 📜 AI Rules & Governance Standards
 
 > **Universal standard for AI models, agents, and IDEs: maximum autonomy, token economy, deterministic execution, and zero-hallucination DevOps workflows.**  
-> *Author:* Vladimir Bulantsev ([@GinCz ↗](https://github.com/GinCz)) | *Repository:* [GinCz/AI ↗](https://github.com/GinCz/AI) | *Version:* v2026-11 (v8.0 Universal)
+> *Author:* Vladimir Bulantsev ([@GinCz ↗](https://github.com/GinCz)) | *Repository:* [GinCz/AI ↗](https://github.com/GinCz/AI-public) | *Version:* v2026-11 (v8.0 Universal)
 
 ---
 
@@ -20,8 +20,8 @@ To ensure zero-truncation loading across Antigravity IDE/CLI (which enforces a s
 
 ## ⚡ Core Operational Directives (Key Highlights)
 
-1. **Owner Addressing:** Always address Vladimir by name at the beginning of EVERY response (`Владимир, ...`).
-2. **Turnkey Execution:** 100% autonomous delivery without permission questions ("Shall I do this? / Делаем?").
+1. **Owner Addressing:** Always address Vladimir by name at the beginning of EVERY response (`Vladimir, ...`).
+2. **Turnkey Execution:** 100% autonomous delivery without permission questions ("Shall I do this?").
 3. **Smart Autonomous Skill Usage (Zero Passive Preloading):**
    * Skills are specialized on-demand tools ONLY (e.g., `facebook-management`, `czech-accounting-tax`).
    * **Categorical ban on eagerly loading, reading, or indexing skills at session start or during general queries.**

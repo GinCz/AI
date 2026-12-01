@@ -80,7 +80,7 @@
 
 ### 1️⃣6️⃣ RULE 16: CLEAN GITHUB LINKS
 * Every GitHub link must point directly to the standard Web UI with edit button access without decorative arrows: `[Resource Name](https://github.com/<owner>/<repo>/blob/main/<path>)`.
-* Categorical ban on raw URLs (`raw.githubusercontent.com`) and local `file:///` links for GitHub assets.
+* Categorical ban on raw URLs (`raw.githubusercontent.com`) and local ``file-uri://`` links for GitHub assets.
 
 ### 1️⃣7️⃣ RULE 17: STRICT 10-SECOND RESPONSE LIMIT, BACKGROUND ASYNC & PROCESS WATCHDOG
 * **Strict 10-Second Response SLA:** Every direct question, status check, or operational prompt MUST receive an answer within **maximum 10 seconds**.

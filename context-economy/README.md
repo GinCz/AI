@@ -1,7 +1,7 @@
 # ⚡ AI Token Economy: Practical DevOps Engineering Guide
 
 > **Production engineering patterns for context optimization and 90%+ token reduction across autonomous AI coding agents and LLMs (Cursor, Google Antigravity, Claude Code, OpenAI Codex, GitHub Copilot, Google Gemini).**  
-> 🔗 Repository: [GitHub: AI/context-economy ↗](https://github.com/GinCz/AI/tree/main/context-economy) | Author: [GinCz ↗](https://github.com/GinCz)
+> 🔗 Repository: [GitHub: AI/context-economy ↗](https://github.com/GinCz/AI-public/tree/main/context-economy) | Author: [GinCz ↗](https://github.com/GinCz)
 
 ---
 
@@ -80,10 +80,10 @@ To enforce task isolation and prevent silent context bloat, the AI assistant eva
 
 | AI Engine / Environment | Relevant Document | Primary Focus |
 | :--- | :--- | :--- |
-| **Universal Standards** | [`../rules/AI_RULES.md ↗`](../rules/AI_RULES.md) | Universal Agent Master Rules, Autonomy, Sandbox Isolation |
+| **Universal Standards** | ``../rules/AI_RULES.md ↗`` (`../rules/AI_RULES.md`) | Universal Agent Master Rules, Autonomy, Sandbox Isolation |
 | **Token Economy Rules** | [`../rules/TOKEN_ECONOMY.md ↗`](../rules/TOKEN_ECONOMY.md) | Turn Limits, Slice Reading, Zero-Waste Protocols |
 | **Knowledge Cache Spec** | [`KNOWLEDGE_CACHE.md ↗`](KNOWLEDGE_CACHE.md) | Local Database Layout, Schema, and Sync Tooling |
 | **VS Code & Copilot** | [`../vscode/README.md ↗`](../vscode/README.md) | Extension setup, Continue.dev config, free AI models |
 
 ---
-*Maintained and versioned in [GitHub: AI ↗](https://github.com/GinCz/AI).*
+*Maintained and versioned in [GitHub: AI ↗](https://github.com/GinCz/AI-public).*

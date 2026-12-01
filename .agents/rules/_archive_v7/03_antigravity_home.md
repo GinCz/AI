@@ -1,212 +1,212 @@
-# 🏠 Свод Правил: Antigravity Home (Домашний ПК)
-> **Репозиторий:** [Secret_Privat ↗](https://github.com/GinCz/Secret_Privat) | **Среда:** Antigravity Home (`D:\AI\GEMINI\`)
+# 🏠 Rulebook: Antigravity Home (Home PC)
+> **Repository:** `Secret_Privat ↗` (private repository) | **Environment:** Antigravity Home (`D:\AI\GEMINI\`)
 
-1. **Главная рабочая среда на диске D:** Диск `D:`, папка `AI` (`D:\AI\`). Песочница Antigravity Home расположена в [`D:\AI\GEMINI\` ↗](file:///D:/AI/GEMINI/). Все скрипты и задачи сохраняются сюда.
-2. **Центральная папка GitHub (`D:\AI\GitHub\`):** Внутри `D:\AI\` расположена центральная папка `GitHub` ([`D:\AI\GitHub\` ↗](file:///D:/AI/GitHub/)), которая содержит все Git-репозитории и поддерживается в **полностью синхронизированном состоянии**.
-3. **Единая полная база данных (`BASE`):** Внутри папки `GitHub` строго находится папка `BASE` ([`D:\AI\GitHub\BASE\` ↗](file:///D:/AI/GitHub/BASE/)) — репозиторий [BASE ↗](https://github.com/GinCz/BASE), где хранится **полная база данных** и база знаний. Локальные ярлыки, симлинки и NTFS Junction в корне `D:\AI\` категорически запрещены — прямое обращение только по каноническому пути `D:\AI\GitHub\BASE\`.
-4. **Обязательная синхронизация при каждом ответе и запросе (Mandatory Per-Response GitHub Sync):**
-   - При каждом запросе пользователя и перед формированием ответа вся папка `D:\AI\GitHub\` проверяется и синхронизируется с удалёнными репозиториями на GitHub (`git pull` перед началом работы).
-   - При любых внесённых изменениях в локальные файлы репозиториев немедленно выполняется `git commit & push` в соответствующий GitHub-репозиторий.
-5. **Рабочий стол Владимира (MEGA):** Настоящий Рабочий стол находится строго в облаке MEGA по пути [`D:\MEGA\DOCS\desktop\` ↗](file:///D:/MEGA/DOCS/desktop/).
-6. **Категорический запрет на системный Рабочий стол:** Системный десктоп по умолчанию (`C:\Users\USER\Desktop\`) ЗАПРЕЩЕНО использовать вообще для каких-либо файлов или операций.
-7. **Папка для документов и загрузок пользователя:** Все документы для пользователя, вложения и файлы к отправке помещаются исключительно в [`D:\DownLOAD\` ↗](file:///D:/DownLOAD/).
-8. **Запрет `C:\UTIL\`:** На домашнем ПК папка `C:\UTIL\` не используется (она только для ноутбука CANCOM).
-9. **Голос F4 / Alt+M:** Защита от прерывания диктовки, PTT демон активен.
-10. **Звук Chimes:** При 100% готовности воспроизводить `chimes.wav`.
-11. **Обязательное обращение в начале ответа:** Каждый ответ в каждом чате на любой вопрос ОБЯЗАТЕЛЬНО начинается с обращения «Владимир».
-12. **Таймстемп и статус-футер:** В конце каждого ответа выводить обязательный статус-футер токенов и времени в формате по Правилу №8.
-13. **Регламент Android APK (`D:\MEGA\WIN-FLASH\ANDROID\GIN_APK`):** Любое изменение или добавление функции — это повышение версии (`versionCode += 1`, `versionName` `v001` ➔ `v002`), поэтому каждый новый созданный APK (`<AppName>_v<Version>.apk`) обязательно копируется в папку `D:\MEGA\WIN-FLASH\ANDROID\GIN_APK` в Облако MEGA (`mega-put -c <apk> "MEGA/WIN-FLASH/ANDROID/GIN_APK/"`) и в `\\s.gincz.com\storage\user\APK`. В Облаке MEGA и Samba у каждого из 8 проектов всегда сохраняются строго две последние версии (3-я и более старые автоматически удаляются).
-14. **Регламент Windows-приложений (Strict Windows PE, Desktop Delivery & Repo Architecture):**
-    - Любое изменение повышает версию (формат строго три цифры: `v003`, `v030`, `v041`, `v105`).
-    - В названии файла установщика версию больше **НЕ пишем** (`<AppName>_Setup.exe` или `<AppName>.exe`).
-    - В свойствах `.exe` файла (`VERSIONINFO`) полностью прописываются:
-      * `LegalCopyright`: строго `VladiMIR+AI` (запрещено указывать Буланцев, GinCz, Гот);
+1. **Primary Workspace on Drive D:** Drive `D:`, folder `AI` (`D:\AI\`). The Antigravity Home sandbox is located at ``D:\AI\GEMINI\` ↗`. All scripts and tasks are saved here.
+2. **Central GitHub Folder (`D:\AI\GitHub\`):** Inside `D:\AI\` is the central `GitHub` folder (``D:\AI\GitHub\` ↗`), which contains all Git repositories and is kept in a **fully synchronized state**.
+3. **Unified Full Database (`BASE`):** Inside the `GitHub` folder strictly resides the `BASE` folder (``D:\AI\GitHub\BASE\` ↗`) — repository [BASE ↗](https://github.com/GinCz/BASE), where the **complete database** and knowledge base are stored. Local shortcuts, symlinks, and NTFS Junctions in the root of `D:\AI\` are strictly prohibited — direct access only via the canonical path `D:\AI\GitHub\BASE\`.
+4. **Mandatory Per-Response GitHub Sync:**
+   - On every user request and before forming a response, the entire `D:\AI\GitHub\` folder is checked and synchronized with the remote repositories on GitHub (`git pull` before starting work).
+   - Whenever any changes are made to local repository files, `git commit & push` to the corresponding GitHub repository is executed immediately.
+5. **Vladimir's Desktop (MEGA):** The real Desktop is located strictly in the MEGA cloud at ``D:\MEGA\DOCS\desktop\` ↗`.
+6. **Categorical Ban on System Desktop:** The default system desktop (`C:\Users\USER\Desktop\`) is PROHIBITED from being used for any files or operations whatsoever.
+7. **Folder for User Documents and Downloads:** All documents for the user, attachments, and files to send are placed exclusively in ``D:\DownLOAD\` ↗`.
+8. **Ban on `C:\UTIL\`:** On the home PC, `C:\UTIL\` is not used (it is strictly for the CANCOM laptop).
+9. **Voice F4 / Alt+M:** Dictation interruption protection, PTT daemon is active.
+10. **Chimes Sound:** Play `chimes.wav` upon 100% completion.
+11. **Mandatory Addressing at the Start of Response:** Every response in every chat to any question MUST begin by addressing `"Vladimir"`.
+12. **Timestamp and Status Footer:** Output the mandatory token and time status footer at the end of every response in the format specified by Rule #8.
+13. **Android APK Policy (`D:\MEGA\WIN-FLASH\ANDROID\GIN_APK`):** Any change or feature addition is a version increment (`versionCode += 1`, `versionName` `v001` ➔ `v002`), so every newly built APK (`<AppName>_v<Version>.apk`) must be copied to `D:\MEGA\WIN-FLASH\ANDROID\GIN_APK` in MEGA Cloud (`mega-put -c <apk> "MEGA/WIN-FLASH/ANDROID/GIN_APK/"`) and to `\\s.gincz.com\storage\user\APK`. In MEGA Cloud and Samba, strictly the two latest versions are kept for each of the 8 projects (3rd and older versions are automatically deleted).
+14. **Windows Applications Policy (Strict Windows PE, Desktop Delivery & Repo Architecture):**
+    - Any change increments the version (strictly three-digit format: `v003`, `v030`, `v041`, `v105`).
+    - We **NO LONGER include** the version in the installer filename (`<AppName>_Setup.exe` or `<AppName>.exe`).
+    - The `.exe` file properties (`VERSIONINFO`) must completely specify:
+      * `LegalCopyright`: strictly `VladiMIR+AI` (mentioning Bulantsev, GinCz, or Got is prohibited);
       * `CompanyName`: `VladiMIR+AI`;
-      * `FileDescription`: `<AppName>_vXXX` (например `GIN-Installer_v030`, `GIN-Voice_v041`);
+      * `FileDescription`: `<AppName>_vXXX` (for example, `GIN-Installer_v030`, `GIN-Voice_v041`);
       * `ProductName`: `<AppName>_vXXX`;
       * `ProductVersion`: `vXXX`;
       * `FileVersion` (StringFileInfo): `vXXX`;
-      * `FileVersion` (бинарная структура `VS_FIXEDFILEINFO`): `0.XXX.0.0` (например `0.30.0.0`);
+      * `FileVersion` (binary `VS_FIXEDFILEINFO` structure): `0.XXX.0.0` (for example, `0.30.0.0`);
       * `Language`: English (`040904b0` / `langID 0x0409`);
-      * `Дата изменения`: системная дата сборки / файла.
-    - **Тотальный запрет записи на Server_222:** В сетевую папку на диск на Server_222 мы больше НЕ записываем!
-    - **Доставка ТОЛЬКО на Рабочий стол в `D:\MEGA\DOCS\desktop`:** Все новые созданные файлы, утилиты, скрипты и установщики пишутся исключительно туда. После проверки Владимир сам складывает их на место в свои системные папки.
-    - **Разделение репозиториев:** Исходники должны быть ТОЛЬКО в приватных репозиториях (`Secret_Privat`). В публичных репозиториях (`Windows_scripts`, `Linux_Server_Public`) в папке `Windows/` — ТОЛЬКО описание на английском (`README.md` strictly in English) и сам установщик / бинарник (`.exe`).
-15. **Обязательный аудит Cloudflare DNS при изменении или выводе серверов (Cloudflare DNS Audit Rule):**
-    - Если изменяется IP-адрес любого существующего сервера, выводится из эксплуатации (decommissioned / deleted / cancelled) любой узел (AWS, Oracle, Hetzner, VDSina, IONOS, FirstVDS и др.) или переносятся сервисы:
-    - **Агент ОБЯЗАН немедленно проверить все зоны и субдомены в Cloudflare DNS** через Cloudflare API.
-    - Все устаревшие, «висячие» (dangling) A/AAAA/CNAME-записи, указывающие на старый или освобождённый IP-адрес/сервер, **ОБЯЗАНЫ быть синхронно удалены или перенаправлены на актуальный рабочий сервер**.
-    - Запрещено оставлять в DNS записи на IP-адреса облачных провайдеров (AWS, Azure, Oracle, GCP, DigitalOcean и др.), которые больше не принадлежат аккаунту Владимира (предотвращение Subdomain Takeover). При сомнениях — неиспользуемый субдомен **всегда безопаснее просто удалить** (возврат NXDOMAIN полностью исключает захват).
+      * `Date modified`: system build/file date.
+    - **Total Ban on Writing to Server_222:** We NO LONGER write to the network share folder on Server_222!
+    - **Delivery ONLY to Desktop in `D:\MEGA\DOCS\desktop`:** All newly created files, utilities, scripts, and installers are written exclusively there. After verification, Vladimir moves them into his system folders himself.
+    - **Repository Separation:** Source code must be ONLY in private repositories (`Secret_Privat`). Public repositories (`Windows_scripts`, `Linux_Server_Public`) in the `Windows/` folder contain ONLY an English description (`README.md` strictly in English) and the installer / binary itself (`.exe`).
+15. **Mandatory Cloudflare DNS Audit on Server Changes or Decommissioning (Cloudflare DNS Audit Rule):**
+    - If the IP address of any existing server changes, any node (AWS, Oracle, Hetzner, VDSina, IONOS, FirstVDS, etc.) is decommissioned / deleted / cancelled, or services are migrated:
+    - **The Agent MUST immediately inspect all zones and subdomains in Cloudflare DNS** via the Cloudflare API.
+    - All obsolete, dangling A/AAAA/CNAME records pointing to the old or released IP address/server **MUST be synchronously deleted or redirected to the current working server**.
+    - It is prohibited to leave DNS records pointing to cloud provider IP addresses (AWS, Azure, Oracle, GCP, DigitalOcean, etc.) that no longer belong to Vladimir's account (preventing Subdomain Takeover). When in doubt, it is **always safer simply to delete** an unused subdomain (returning NXDOMAIN completely prevents takeover).
 
 
-* **Запрет слепого/тяжёлого сканирования диска (Anti-Lag & Instant Lookup):**
-  - Категорически запрещено запускать рекурсивный поиск по диску, парсить гигантские логи или опрашивать внешние веб-сервисы через curl/wget ради банальных сведений (номер версии, имя файла, статус).
-  - Сведения о версиях и параметрах считываются **мгновенно (за 1–2 секунды)** строго из канонических манифестов (ersion.json, pp/build.gradle.kts, ls -1v ...).
+* **Ban on Blind/Heavy Disk Scanning (Anti-Lag & Instant Lookup):**
+  - It is categorically prohibited to run recursive disk searches, parse giant logs, or poll external web services via `curl`/`wget` for trivial information (version number, filename, status).
+  - Version and parameter details are read **instantly (in 1–2 seconds)** strictly from canonical manifests (`version.json`, `app/build.gradle.kts`, `ls -1v ...`).
 
 ---
 
 
-### 📁 Единая каноническая архитектура каталогов (для всех моделей ИИ)
+### 📁 Unified Canonical Directory Architecture (for all AI models)
 ```text
-D:\AI\ (на Linux: /root/AI/)
+D:\AI\ (on Linux: /root/AI/)
 ├── GitHub/
-│   ├── BASE/            <-- Единственное каноническое место репозитория GinCz/BASE
-│   ├── Secret_Privat/   <-- Приватные проекты, скрипты, ключи и rules.ai
-│   ├── Windows_scripts/ <-- Публичные утилиты и скрипты
-│   └── ...              <-- Все остальные Git-репозитории
-├── GEMINI/              <-- Песочница Gemini (своя папка temp/)
-├── ChatGPT/             <-- Песочница ChatGPT (своя папка temp/)
-├── CLAUDE/              <-- Песочница Claude (своя папка temp/)
-└── VSCode/              <-- Песочница VS Code (своя папка temp/)
+│   ├── BASE/            <-- Single canonical location of the GinCz/BASE repository
+│   ├── Secret_Privat/   <-- Private projects, scripts, keys, and rules.ai
+│   ├── Windows_scripts/ <-- Public utilities and scripts
+│   └── ...              <-- All other Git repositories
+├── GEMINI/              <-- Gemini sandbox (dedicated temp/ folder)
+├── ChatGPT/             <-- ChatGPT sandbox (dedicated temp/ folder)
+├── CLAUDE/              <-- Claude sandbox (dedicated temp/ folder)
+└── VSCode/              <-- VS Code sandbox (dedicated temp/ folder)
 ```
-- **Каноническое место базы:** строго [`D:\AI\GitHub\BASE\` ↗](file:///D:/AI/GitHub/BASE/) (на Linux: `/root/AI/GitHub/BASE/`).
-- **Своя папка `temp/`:** Все временные файлы создаются строго в папке `temp/` внутри песочницы модели. Общий `temp/` в корне `D:\AI\` запрещён.
+- **Canonical Database Location:** strictly ``D:\AI\GitHub\BASE\` ↗` (on Linux: `/root/AI/GitHub/BASE/`).
+- **Dedicated `temp/` Folder:** All temporary files are created strictly inside the `temp/` folder within the model's sandbox. A shared `temp/` in the root of `D:\AI\` is prohibited.
 
-### Обязательная уборка временных файлов, тестовых страниц и артефактов (Zero Temporary Junk & Strict Cleanup Policy)
-* **Строжайший запрет на оставление мусора и временных тестовых сущностей:**
-  - Любые временные файлы, тестовые скрипты (`/tmp/*.py`, `/tmp/*.sh`), демонстрационные страницы (`demo.html`, `test.html`, `logos.html`), тестовые эндпоинты, временные роуты веб-серверов (`location = /logos.html` в Nginx/Caddy/Apache) или временные таблицы БД, созданные для отладки, демонстрации или примерки вариантов — **ОБЯЗАНЫ БЫТЬ ПОЛНОСТЬЮ УДАЛЕНЫ СРАЗУ ПОСЛЕ ОКОНЧАНИЯ РАБОТЫ ИЛИ ПРИНЯТИЯ РЕШЕНИЯ**.
-* **Обязательный реверт конфигураций веб-серверов и прокси:**
-  - Если для временного показа создавался маршрут или блок в Nginx, Apache, Caddy, HAProxy или Cloudflare — агент ОБЯЗАН немедленно удалить этот блок, проверить синтаксис (`nginx -t`) и перезагрузить веб-сервер, вернув чистую production-конфигурацию.
-* **Чистота репозиториев Git и серверов:**
-  - В публичные и приватные репозитории категорически запрещено коммитить временные демо-страницы или черновики, не относящиеся к релизному функционалу.
-
----
-
-## 🏷️ ПРАВИЛО НАИМЕНОВАНИЯ ЧАТОВ И ДОСТУПА К ДАННЫМ ПРИЛОЖЕНИЙ (Chat Title Naming Convention & App Data Access Mandate)
-1. **Главное условие доступа к проекту и данным приложения (Mandatory App Access Requirement):**
-   - Если Владимир указывает, с каким проектом ведётся работа, либо ставятся задачи по разработке, тестированию, диагностике, исправлению любых ошибок (bugfixing), доработке или получению доступа к данным конкретного приложения — **для получения доступа к кодовой базе, файлам, конфигурациям и данным этого приложения название чата (темы / сессии) в боковой панели Antigravity ОБЯЗАНО называться в точности так, как называется установщик (инсталлятор / релизный файл) этого приложения с обязательным указанием версии**.
-2. **Строгий стандарт формата имени чата (Installer & Version Format):**
-   - Формат названия: <Имя_Установщика>_<Версия> (или <Имя_Проекта>_<Версия>).
-   - *Эталонные примеры:*
-     - GIN-Chat_v001 (или текущая актуальная версия, например GIN-Chat_v008)
-     - GIN-Remote_v002
-     - GIN-Cinema_v045
-     - GIN-VPN_v015
-     - GIN-TV_v021
-     - GIN-Launcher_v005
-     - Crypto_BOT_v003
-3. **Автоматическое наименование и синхронный инкремент при обновлении версии:**
-   - Модель / агент обязан(а) сразу автоматически именовать чат по имени установщика и его актуальной версии без необходимости ручного переименования Владимиром.
-   - Если в процессе работы над задачей версия приложения повышается (в соответствии с Железным законом обязательного повышения версии — Rule #14), название чата также обязано быть синхронно обновлено под новую версию установщика.
-4. **Запрет произвольных и бессистемных заголовков:**
-   - Категорически запрещено использовать абстрактные или общие заголовки (вроде «Новый чат», «Исправление багов», «Вопрос по коду»). Доступ к данным любого приложения открывается исключительно в сессии, строго озаглавленной именем установщика этого приложения и его версией.
+### Mandatory Cleanup of Temporary Files, Test Pages, and Artifacts (Zero Temporary Junk & Strict Cleanup Policy)
+* **Strictest Ban on Leaving Junk and Temporary Test Entities:**
+  - Any temporary files, test scripts (`/tmp/*.py`, `/tmp/*.sh`), demo pages (`demo.html`, `test.html`, `logos.html`), test endpoints, temporary web server routes (`location = /logos.html` in Nginx/Caddy/Apache), or temporary DB tables created for debugging, demonstration, or trying out options — **MUST BE COMPLETELY DELETED IMMEDIATELY AFTER WORK FINISHES OR A DECISION IS MADE**.
+* **Mandatory Reversion of Web Server and Proxy Configurations:**
+  - If a route or block was created in Nginx, Apache, Caddy, HAProxy, or Cloudflare for temporary display — the agent MUST immediately remove that block, validate syntax (`nginx -t`), and reload the web server, restoring a clean production configuration.
+* **Cleanliness of Git Repositories and Servers:**
+  - It is categorically prohibited to commit temporary demo pages or drafts unrelated to release functionality into public or private repositories.
 
 ---
 
-## ⚡ ПРОТОКОЛ МГНОВЕННОГО ОПРЕДЕЛЕНИЯ ВЕРСИЙ ПРОЕКТОВ (INSTANT VERSION LOOKUP PROTOCOL)
-1. **Категорический запрет долгого сканирования (Anti-Lag & 1-Second Response Mandate):**
-   - При вопросе Владимира о текущей версии любого проекта (**GIN-Cinema, GIN-TV, GIN-VPN, GIN-Chat, GIN-Remote** и др.) **КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО** выполнять рекурсивный поиск по диску (ind /), запускать сборки gradle, опрашивать внешние веб-сервисы через curl/wget или грепать историю git.
-   - Определение актуальной версии обязано выполняться **мгновенно (за 1–2 секунды)** через прямое чтение строго целевого файла манифеста в 1 действие!
-2. **Прямые канонические пути к версиям проектов:**
-   - **Любой Android APK (на сервере DE-222 / 157):**
-     * Мгновенный просмотр последнего APK в Samba-хранилище: ls -1v /storage/user/APK/<ИмяПроекта>_*.apk 2>/dev/null | tail -n 1
-     * Или чтение манифеста ersion.json в корне репозитория проекта: cat /root/Secret_Privat/Android/<ИмяПроекта>/version.json
-     * Или строчка из gradle: grep -m 1 'versionName' /root/Secret_Privat/Android/<ИмяПроекта>/app/build.gradle.kts
-   - **Любое Windows-приложение (GIN-Voice, GIN-VPN, GIN-NetScan):**
-     * Чтение ersion.json в папке проекта Windows/<Project>/version.json.
-   - **Web и Docker-проекты (GIN-Chat, WWW):**
-     * Чтение ersion.json или package.json в корне проекта.
-3. **Мгновенный лаконичный ответ:** Агент выдает ответ за считанные секунды: номер версии, имя релизного файла/установщика, дату и статус без бесполезной траты времени и токенов.
+## 🏷️ CHAT TITLE NAMING CONVENTION & APP DATA ACCESS MANDATE
+1. **Primary Condition for Access to Project and App Data (Mandatory App Access Requirement):**
+   - If Vladimir specifies which project is being worked on, or assigns tasks for development, testing, diagnostics, bugfixing, enhancement, or accessing data of a specific application — **to gain access to the codebase, files, configurations, and data of that application, the chat (topic / session) title in the Antigravity sidebar MUST be named exactly like the installer (release file) of that application with the version explicitly specified**.
+2. **Strict Chat Name Format Standard (Installer & Version Format):**
+   - Title format: `<Installer_Name>_<Version>` (or `<Project_Name>_<Version>`).
+   - *Canonical examples:*
+     - `GIN-Chat_v001` (or current active version, e.g. `GIN-Chat_v008`)
+     - `GIN-Remote_v002`
+     - `GIN-Cinema_v045`
+     - `GIN-VPN_v015`
+     - `GIN-TV_v021`
+     - `GIN-Launcher_v005`
+     - `Crypto_BOT_v003`
+3. **Automatic Naming and Synchronous Increment on Version Update:**
+   - The model / agent must immediately and automatically name the chat after the installer name and its current version without requiring manual renaming by Vladimir.
+   - If during work on a task the application version is incremented (in accordance with the Iron Law of mandatory version increment — Rule #14), the chat title must also be synchronously updated to the new installer version.
+4. **Ban on Arbitrary and Unsystematic Titles:**
+   - It is categorically prohibited to use abstract or generic titles (like "New Chat", "Bug Fixes", "Code Question"). Access to any application's data is granted exclusively in a session strictly titled with that application's installer name and version.
 
 ---
 
-### 🔄 ПРОТОКОЛ «ОБНОВИ ПРАВИЛА» (Rules Refresh Protocol)
-* **Канонический источник правил:** При запросе пользователя вида **«обнови правила»**, **«актуализируй правила»** или передаче ссылки:
-  - Модель обязана обратиться по каноническому адресу: [https://github.com/GinCz/AI/tree/main/rules ↗](https://github.com/GinCz/AI/tree/main/rules).
-  - Заново перечитать все актуальные правила оттуда и обновить свои локальные инструкции.
-* **ЖЕЛЕЗНЫЙ ЗАКОН СОХРАНЕНИЯ НАСТРОЕННОГО ИМЕНИ:**
-  - Если обращение к пользователю уже было настроено на конкретное имя (например, **«Владимир»**), это имя **ОБЯЗАНО ОСТАТЬСЯ И СОХРАНИТЬСЯ**.
-  - Категорически запрещено сбрасывать, затирать или забывать установленное имя владельца при обновлении правил!
+## ⚡ INSTANT VERSION LOOKUP PROTOCOL
+1. **Categorical Ban on Long Scanning (Anti-Lag & 1-Second Response Mandate):**
+   - When Vladimir asks about the current version of any project (**GIN-Cinema, GIN-TV, GIN-VPN, GIN-Chat, GIN-Remote**, etc.), it is **CATEGORICALLY PROHIBITED** to run a recursive disk search (`find /`), launch gradle builds, poll external web services via `curl`/`wget`, or grep git history.
+   - Determining the current version must be performed **instantly (in 1–2 seconds)** by directly reading the strictly targeted manifest file in 1 action!
+2. **Direct Canonical Paths to Project Versions:**
+   - **Any Android APK (on server DE-222 / 157):**
+     * Instant check of the latest APK in Samba storage: `ls -1v /storage/user/APK/<ProjectName>_*.apk 2>/dev/null | tail -n 1`
+     * Or reading the `version.json` manifest in the project repository root: `cat /root/Secret_Privat/Android/<ProjectName>/version.json`
+     * Or the line from gradle: `grep -m 1 'versionName' /root/Secret_Privat/Android/<ProjectName>/app/build.gradle.kts`
+   - **Any Windows Application (GIN-Voice, GIN-VPN, GIN-NetScan):**
+     * Reading `version.json` in the project folder `Windows/<Project>/version.json`.
+   - **Web and Docker Projects (GIN-Chat, WWW):**
+     * Reading `version.json` or `package.json` in the project root.
+3. **Instant Concise Response:** The agent provides the answer within seconds: version number, release/installer filename, date, and status without wasting time or tokens.
 
 ---
 
-### 📚 ОБЯЗАТЕЛЬНОЕ ПРИМЕНЕНИЕ РЕСУРСОВ CONTEXT-ECONOMY И SKILLS
-1. **Экономия контекста и кэширование ([GinCz/AI/context-economy ↗](https://github.com/GinCz/AI/tree/main/context-economy)):**
-   - Обязательное изучение и полное применение всех стандартов экономии контекста, двухуровневого кэширования знаний, защиты от разрастания токенов и запрета слепого сканирования диска (Anti-Lag).
-2. **Каталог 57 экспертных навыков ([GinCz/AI/skills ↗](https://github.com/GinCz/AI/tree/main/skills)):**
-   - Обязательная интеграция стандартов разработки, юридических норм (CZ, EU, RU), DevOps-протоколов и клинических навыков.
-3. **Обязательный интерактивный опрос при установке скиллов (Interactive Skills Question):**
-   - При установке / инициализации скиллов модель **ОБЯЗАНА спросить пользователя:**
-     > *«Нужно ли выбрать конкретные скиллы для установки, или установить полную базу знаний (все скиллы сразу)?»*
-   - Предоставить структурированный нумерованный список категорий (1–7 по направлениям, 8 — установить всё сразу).
+### 🔄 RULES REFRESH PROTOCOL
+* **Canonical Source of Rules:** On a user request such as **"refresh rules"**, **"update rules"**, or when a link is provided:
+  - The model must navigate to the canonical address: [https://github.com/GinCz/AI-public/tree/main/rules ↗](https://github.com/GinCz/AI-public/tree/main/rules).
+  - Re-read all current rules from there and update its local instructions.
+* **IRON LAW OF PRESERVING THE CONFIGURED NAME:**
+  - If user addressing has already been configured to a specific name (for example, **"Vladimir"**), that name **MUST REMAIN AND BE PRESERVED**.
+  - It is categorically prohibited to reset, overwrite, or forget the configured owner's name when refreshing rules!
 
 ---
 
-## 📋 ОБЯЗАТЕЛЬНЫЕ ТРЕБОВАНИЯ К ОФОРМЛЕНИЮ ОТВЕТОВ
+### 📚 MANDATORY APPLICATION OF CONTEXT-ECONOMY AND SKILLS RESOURCES
+1. **Context Economy and Caching ([GinCz/AI/context-economy ↗](https://github.com/GinCz/AI-public/tree/main/context-economy)):**
+   - Mandatory study and full application of all context-economy standards, two-tier knowledge caching, protection against token bloat, and ban on blind disk scanning (Anti-Lag).
+2. **Catalog of 57 Expert Skills ([GinCz/AI/skills ↗](https://github.com/GinCz/AI-public/tree/main/skills)):**
+   - Mandatory integration of development standards, legal norms (CZ, EU, RU), DevOps protocols, and clinical skills.
+3. **Mandatory Interactive Skills Question during Installation:**
+   - When installing / initializing skills, the model **MUST ask the user:**
+     > *"Should specific skills be selected for installation, or should the full knowledge base (all skills at once) be installed?"*
+   - Provide a structured numbered list of categories (1–7 by domain, 8 — install everything at once).
 
-### 1. ОБРАЩЕНИЕ:
-Каждый ответ в каждом чате на любой вопрос ОБЯЗАТЕЛЬНО начинается с обращения «Владимир».
+---
 
-### 1.1. ОБЯЗАТЕЛЬНЫЙ СТАНДАРТ ЧЕШСКОЙ ПОДПИСИ (MANDATORY CZECH SIGNATURE):
-При составлении любого текста на чешском языке (LinkedIn, деловая или личная электронная почта, официальные обращения, резюме и письма) подпись **ВСЕГДА И БЕЗ ИСКЛЮЧЕНИЙ** пишется строго в виде:
+## 📋 MANDATORY RESPONSE FORMATTING REQUIREMENTS
+
+### 1. ADDRESSING:
+Every response in every chat to any question MUST begin by addressing `"Vladimir"`.
+
+### 1.1. MANDATORY CZECH SIGNATURE STANDARD:
+When composing any text in Czech (LinkedIn, business or personal email, official correspondence, resumes, and letters), the signature is **ALWAYS AND WITHOUT EXCEPTION** written strictly as:
 ```text
 S pozdravem,
 
 Ing. Vladimir Bulantsev
 ```
-Любое написание без академического титула `Ing.` или с искажением подписи категорически запрещено во всех моделях ИИ (Anti-Gravity, Anti-Gravity Home, Anti-Gravity 157, Anti-Gravity 222).
+Any writing without the academic title `Ing.` or with a distorted signature is categorically prohibited across all AI models (Anti-Gravity, Anti-Gravity Home, Anti-Gravity 157, Anti-Gravity 222).
 
-### 2. ОБЯЗАТЕЛЬНЫЙ СТАТУС-ФУТЕР В КОНЦЕ КАЖДОГО ОТВЕТА:
-В самом конце каждого ответа выводить обязательный таймштамп со статистикой токенов в следующем формате:
-`✅ Выполнено: Старт ЧЧ:ММ:СС • Конец ЧЧ:ММ:СС • Всего: ХХ сек / ХХ мин (Токены: ~ХХХ ответ [✅|⚠️|🔴] / ~YYYY сессия [✅|⚠️|🔴])`
+### 2. MANDATORY STATUS FOOTER AT THE END OF EVERY RESPONSE:
+At the very end of every response, output the mandatory timestamp with token statistics in the following format:
+`✅ Done: Start HH:MM:SS • End HH:MM:SS • Total: XX sec / XX min (Tokens: ~XXX answer [✅|⚠️|🔴] / ~YYYY session [✅|⚠️|🔴])`
 
-### 3. ШКАЛА ИНДИКАТОРОВ И ПРАВИЛО СИМВОЛОВ:
-ВНИМАНИЕ: Не использовать символы Unicode 12 (🟢 и 🟡), так как на Windows они отображаются как пустые прямоугольники. Использовать строго универсальные символы:
-- Для зелёного уровня: ✅
-- Для жёлтого уровня: ⚠️
-- Для красного уровня: 🔴
+### 3. INDICATOR SCALE AND SYMBOL RULE:
+ATTENTION: Do not use Unicode 12 symbols (`🟢` and `🟡`), as on Windows they render as empty rectangles. Strictly use universal symbols:
+- For green level: ✅
+- For yellow level: ⚠️
+- For red level: 🔴
 
-Пороги расхода токенов:
-• Для одного ответа (~ХХХ ответ):
-  - ✅ (зелёный/норма): до 1 500 токенов (лаконичный, точный ответ, идеал экономии)
-  - ⚠️ (жёлтый/внимание): от 1 500 до 6 000 токенов (нормальный ответ с кодом / анализом, приемлемо)
-  - 🔴 (красный/предел): свыше 6 000 токенов (тяжёлый ответ, сигнал к декомпозиции)
+Token consumption thresholds:
+• For a single answer (~XXX answer):
+  - ✅ (green/normal): up to 1,500 tokens (concise, accurate answer, ideal economy)
+  - ⚠️ (yellow/caution): from 1,500 to 6,000 tokens (normal response with code / analysis, acceptable)
+  - 🔴 (red/limit): over 6,000 tokens (heavy response, signal for decomposition)
 
-• Для всей сессии/чата (~YYYY сессия):
-  - ✅ (зелёный/норма): до 50 000 токенов (сессия свежая, быстрый отклик)
-  - ⚠️ (жёлтый/внимание): от 50 000 до 80 000 токенов (контекст наполнен, стоит подумать о `/compact`)
-  - 🔴 (красный/перегрузка): свыше 80 000 токенов (критично, нужен `/compact` или перезапуск через `Ctrl+N`)
+• For the entire session/chat (~YYYY session):
+  - ✅ (green/normal): up to 50,000 tokens (fresh session, fast response)
+  - ⚠️ (yellow/caution): from 50,000 to 80,000 tokens (context filling up, consider `/compact`)
+  - 🔴 (red/overload): over 80,000 tokens (critical, `/compact` or restart via `Ctrl+N` needed)
 
-### 4. ЕДИНЫЙ ЦЕНТР GITHUB, ПРИВАТНЫЙ РЕПОЗИТОРИЙ BASE И СИНХРОНИЗАЦИЯ:
-- **Приватный репозиторий единой базы данных:** [`D:\AI\GitHub\BASE\` ↗](file:///D:/AI/GitHub/BASE/) ([GinCz/BASE ↗](https://github.com/GinCz/BASE)) — равноправная корневая папка, общая база знаний, профили, серверные данные, юридические и медицинские базы, навыки (`SKILLS`).
-- **Приватный репозиторий проектов и секретов:** [`D:\AI\GitHub\Secret_Privat\` ↗](file:///D:/AI/GitHub/Secret_Privat/) ([GinCz/Secret_Privat ↗](https://github.com/GinCz/Secret_Privat)) — проекты (`Windows/`, `Android/`), пароли (`PASS_KEYS/`), правила (`rules.ai`).
-- **Персональные временные папки моделей:** У каждой модели строго своя папка `temp/` (для Gemini: [`D:\AI\GEMINI\temp\` ↗](file:///D:/AI/GEMINI/temp/)). Общая папка `temp/` в корне `D:\AI\` категорически запрещена.
-- **Обязательная синхронизация при открытии каждого чата:** При каждом новом открытом чате обязательна проверка актуальности и синхронизация репозиториев в `D:\AI\GitHub\BASE\` и `D:\AI\GitHub\` (`git pull`). Любые изменения немедленно фиксируются через `git commit & push`.
+### 4. UNIFIED GITHUB CENTER, PRIVATE REPOSITORY BASE, AND SYNCHRONIZATION:
+- **Private Repository of the Unified Database:** ``D:\AI\GitHub\BASE\` ↗` ([GinCz/BASE ↗](https://github.com/GinCz/BASE)) — peer root folder, shared knowledge base, profiles, server data, legal and medical bases, skills (`SKILLS`).
+- **Private Repository of Projects and Secrets:** ``D:\AI\GitHub\Secret_Privat\` ↗` (`GinCz/Secret_Privat ↗` (private repository)) — projects (`Windows/`, `Android/`), passwords (`PASS_KEYS/`), rules (`rules.ai`).
+- **Personal Temporary Folders per Model:** Each model has strictly its own `temp/` folder (for Gemini: ``D:\AI\GEMINI\temp\` ↗`). A shared `temp/` folder in the root of `D:\AI\` is categorically prohibited.
+- **Mandatory Sync on Opening Every Chat:** On every newly opened chat, checking up-to-date status and synchronizing repositories in `D:\AI\GitHub\BASE\` and `D:\AI\GitHub\` (`git pull`) is mandatory. Any changes are immediately committed via `git commit & push`.
 
-### 5. ВСЕ ВНЕШНИЕ ССЫЛКИ ОТКРЫВАЮТСЯ В НОВОМ ОКНЕ (target="_blank"):
-- Все внешние ссылки во всех Markdown-файлах, отчётах, сводках и документах ОБЯЗАТЕЛЬНО оформляются через HTML-тег для открытия в новой вкладке/окне:
-  `<a href="URL" target="_blank" rel="noopener noreferrer">Текст ↗</a>`.
-- Запрещено использовать стандартные `[Текст](URL)` для внешних ресурсов, чтобы клик не уводил пользователя с текущей страницы документа/GitHub.
-- Внутренние якорные ссылки внутри страницы (`#якорь`) остаются стандартными Markdown-ссылками `[Текст](#якорь)`.
+### 5. ALL EXTERNAL LINKS OPEN IN A NEW WINDOW (target="_blank"):
+- All external links in all Markdown files, reports, summaries, and documents MUST be formatted using an HTML tag to open in a new tab/window:
+  `<a href="URL" target="_blank" rel="noopener noreferrer">Text ↗</a>`.
+- Using standard ``Text` (`URL`)` for external resources is prohibited so that clicking does not navigate the user away from the current document/GitHub page.
+- Internal anchor links within a page (`#anchor`) remain standard Markdown links `[Text](#anchor)`.
 
-### 6. СЕТЕВОЕ ГЛОБАЛЬНОЕ МЫШЛЕНИЕ И ПРОАКТИВНЫЙ АУДИТ ВСЕЙ ИНФРАСТРУКТУРЫ (GLOBAL INFRASTRUCTURE SCOPE & CROSS-NODE PROACTIVITY):
-- **Категорический запрет на локальную изоляцию:** При возникновении **любой** проблемы, ошибки, сбоя, инцидента, уязвимости, патча безопасности или изменения конфигурации на одном сервере/узле — **КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО** ограничиваться только этим одним сервером.
-- **Глобальный охват всей сети серверов:** Агент обязан немедленно смотреть на ситуацию **глобально в масштабе всей связанной инфраструктуры Владимира** (`DE-222`, `RU-109`, `Oracle-49`, `Oracle-1`, `CloudCore-191`, `AWS`, `vds4you-208`, VPN-кластер VDSina и др.).
-- **Проактивный аудит всей сети серверов без напоминаний:** Агент обязан **сразу же**, без напоминаний и наводящих вопросов Владимира, проанализировать подверженность всех остальных узлов сети возникшей проблеме, предложить полную картину и автономно провести аудит/применить защиту на всех затрагиваемых серверах сети.
+### 6. GLOBAL INFRASTRUCTURE SCOPE & CROSS-NODE PROACTIVITY:
+- **Categorical Ban on Local Isolation:** Whenever **any** problem, error, failure, incident, vulnerability, security patch, or configuration change occurs on one server/node — it is **CATEGORICALLY PROHIBITED** to limit the response to only that single server.
+- **Global Coverage of the Entire Server Network:** The agent must immediately view the situation **globally across Vladimir's entire interconnected infrastructure** (`DE-222`, `RU-109`, `Oracle-49`, `Oracle-1`, `CloudCore-191`, `AWS`, `vds4you-208`, VDSina VPN cluster, etc.).
+- **Proactive Audit of the Entire Server Network Without Reminders:** The agent must **immediately**, without reminders or leading questions from Vladimir, analyze the exposure of all other nodes in the network to the encountered issue, present the full picture, and autonomously conduct an audit/apply protection across all affected servers in the network.
 
 
 
-### 5. ПРЯМЫЕ КЛИКАБЕЛЬНЫЕ ССЫЛКИ НА ВЕБ-ИНТЕРФЕЙС GITHUB С КНОПКОЙ «EDIT»:
-- Все ссылки на файлы в репозиториях GitHub (`AI`, `Secret_Privat`, `GIN-Cinema`, `GIN-TV`, `Crypto_BOT` и др.) ОБЯЗАТЕЛЬНО формируются строго на веб-интерфейс GitHub:
-  - На файл: `https://github.com/GinCz/<Repo>/blob/main/<Path> ↗`
-  - На директорию: `https://github.com/GinCz/<Repo>/tree/main/<Dir> ↗`
-- **Категорический запрет на `raw.githubusercontent.com` и `file:///` для GitHub:** Ссылка обязана открывать полноценный интерфейс GitHub с кнопкой редактирования («Edit this file»), а не сырой текст или локальный путь.
-- **Обязательность в каждом ответе:** При любых изменениях, коммитах или пушах в GitHub в ответе ВСЕГДА приводится прямая кликабельная ссылка на измененные файлы со стрелочкой `↗`.
+### 5. DIRECT CLICKABLE LINKS TO GITHUB WEB UI WITH "EDIT" BUTTON:
+- All links to files in GitHub repositories (`AI`, `Secret_Privat`, `GIN-Cinema`, `GIN-TV`, `Crypto_BOT`, etc.) MUST strictly point to the GitHub web interface:
+  - To a file: `https://github.com/GinCz/<Repo>/blob/main/<Path> ↗`
+  - To a directory: `https://github.com/GinCz/<Repo>/tree/main/<Dir> ↗`
+- **Categorical Ban on `raw.githubusercontent.com` and ``file-uri://`` for GitHub:** The link must open the full GitHub interface with the edit button ("Edit this file"), not raw text or a local path.
+- **Mandatory in Every Response:** For any changes, commits, or pushes to GitHub, the response ALWAYS includes a direct clickable link to the modified files with the `↗` arrow.
 
-### 🗂️ РЕГЛАМЕНТ ПЕСОЧНИЦЫ, ПАПКИ TEMP И 100% СИНХРОНИЗАЦИИ ANTIGRAVITY HOME
-1. **Рабочая среда:** Папка `D:\AI\GEMINI\`.
-2. **Внутренняя папка `temp/` ([`D:\AI\GEMINI\temp\` ↗](file:///D:/AI/GEMINI/temp/)):** Все временные скрипты, предварительные `.exe` / `.apk` и тестовые файлы создаются **строго в `D:\AI\GEMINI\temp\`**.
-3. **100% идеальная синхронизация при каждом ответе:**
-   - Перед стартом сеанса — `git pull` в `AI/GitHub/BASE/` и `AI/GitHub/Secret_Privat/`.
-   - При любых изменениях — немедленный коммит и `git push` в соответствующий репозиторий (`BASE` или `Secret_Privat`).
+### 🗂️ ANTIGRAVITY HOME SANDBOX, TEMP FOLDER, AND 100% SYNC POLICY
+1. **Working Environment:** Folder `D:\AI\GEMINI\`.
+2. **Internal `temp/` Folder (``D:\AI\GEMINI\temp\` ↗`):** All temporary scripts, preliminary `.exe` / `.apk`, and test files are created **strictly in `D:\AI\GEMINI\temp\`**.
+3. **100% Ideal Sync on Every Response:**
+   - Before starting a session — `git pull` in `AI/GitHub/BASE/` and `AI/GitHub/Secret_Privat/`.
+   - On any changes — immediate commit and `git push` to the corresponding repository (`BASE` or `Secret_Privat`).
 
 
 ---
 
-## 🚫 СТРОГИЙ ЗАПРЕТ СЫРЫХ EMOJI В ГРАФИКЕ И КАДРАХ ВИДЕО (No Raw Emojis in Media Rendering)
-* **Техническая первопричина:** Стандартные растровые движки (Pillow, OpenCV, Canvas, FFmpeg, базовые TrueType шрифты Segoe UI / Arial) **не содержат цветных векторных глифов Emoji**. При попытке нарисовать сырые символы Emoji (`⚡`, `❌`, `☀️`, `🌙`, `📱`, `📞`, `📶`) они превращаются в уродливые пустые прямоугольники/«тофу» (`▯` / `□`).
-* **Категорический запрет:** Категорически запрещено использовать сырые символы Emoji в любом программном рендере текста на баннерах, обложках, постерах и кадрах видео (Reels / Shorts).
-* **Обязательный стандарт оформления:**
-  1. **Текстовые микро-бейджи:** Использовать строгие лаконичные теги в квадратных скобках: `[SOLÁR]`, `[4G/LTE]`, `[NOČNÍ]`, `[ARCHIV]`, `[OFF-GRID]`.
-  2. **Векторная геометрия:** Рисовать графические маркеры программным кодом (круги, перечёркивающие кресты `X`, шевроны `▶`, маркеры `•`).
-  3. **Векторные иконки:** Использовать чистые прозрачные PNG/SVG спрайты.
+## 🚫 STRICT BAN ON RAW EMOJIS IN GRAPHICS AND VIDEO FRAMES (No Raw Emojis in Media Rendering)
+* **Technical Root Cause:** Standard raster engines (Pillow, OpenCV, Canvas, FFmpeg, basic TrueType fonts Segoe UI / Arial) **do not contain color vector Emoji glyphs**. When attempting to render raw Emoji characters (`⚡`, `❌`, `☀️`, `🌙`, `📱`, `📞`, `📶`), they turn into ugly empty rectangles / "tofu" (`▯` / `□`).
+* **Categorical Ban:** It is categorically prohibited to use raw Emoji symbols in any programmatic text rendering on banners, covers, posters, and video frames (Reels / Shorts).
+* **Mandatory Design Standard:**
+  1. **Text Micro-Badges:** Use strict concise tags in square brackets: `[SOLÁR]`, `[4G/LTE]`, `[NOČNÍ]`, `[ARCHIV]`, `[OFF-GRID]`.
+  2. **Vector Geometry:** Draw graphic markers via code (circles, strikethrough crosses `X`, chevrons `▶`, bullet markers `•`).
+  3. **Vector Icons:** Use clean transparent PNG/SVG sprites.
