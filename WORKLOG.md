@@ -8663,3 +8663,13 @@ etkvm) для виртуализации KVM/OCI.
 - Renamed `/AI/GitHub/RULES` -> `/AI/GitHub/AI-rules-public` (`origin`: `git@github.com:GinCz/AI-rules-public.git`).
 - Renamed `/AI/GitHub/Windows` -> `/AI/GitHub/Windows-public` (`origin`: `git@github.com:GinCz/Windows-public.git`), updated symlink `Windows -> Windows-public`.
 - Pending: Rename the 3 repositories in GitHub Settings (`AI` -> `AI-public`, `RULES` -> `AI-rules-public`, `Windows_scripts` -> `Windows-public`).
+
+## 2026-12-01 10:53 — GitHub Repositories Restructure Completed
+- Restored original local folder names (`/AI/GitHub/AI`, `/AI/GitHub/RULES`, `/AI/GitHub/Windows`, symlink `Windows_scripts -> /AI/GitHub/Windows`).
+- Created private repository `GinCz/AI_Privat` and pushed `GIN-Agent-AI`, personal model rules (`02_ANTIGRAVITY_RULES.md`, `GEMINI.md`, `Antigravity/`, `models/*`), and personal skills (`skills/*`). Cleaned personal items from public `AI` and `RULES`.
+- Renamed public GitHub repositories via API:
+  - `GinCz/AI` -> `GinCz/AI-public`
+  - `GinCz/RULES` -> `GinCz/AI-rules-public`
+  - `GinCz/Windows_scripts` -> `GinCz/Windows_Public`
+- Merged `GIN-PDF-RW` and `GIN-Chat` as subfolders into `GinCz/Windows_Public` and archived old `GIN-PDF-RW` and `GIN-Chat` repositories on GitHub.
+- Moved `plugins` as `WordPress-plugins/` subfolder into `GinCz/WordPress`, renamed `GinCz/plugins` -> `WordPress-plugins` (archived), and renamed `GinCz/WordPress` -> `GinCz/WordPress-public`.
