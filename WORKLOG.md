@@ -8651,3 +8651,15 @@ etkvm) для виртуализации KVM/OCI.
 - Initialized `/AI/GitHub/AI_Privat` (`origin: git@github.com:GinCz/AI_Privat.git`) with personal rules (`02_ANTIGRAVITY_RULES.md`, `GEMINI.md`, `Antigravity/`) and personal skills (`/AI/.agents/skills/*`).
 - Universal rules (`AGENTS.md`, `BASE_RULES.md`, `01_BASE_RULES.md`) remain in public `GinCz/AI`.
 - Pending: Create empty private repo `GinCz/AI_Privat` on GitHub and run `git -C /AI/GitHub/AI_Privat push -u origin main`.
+
+### 2026-12-01 10:38 — Android Public & Private Repo Cleanup (GinCz/Android & Secret_Privat)
+- Removed `GIN-APP` completely from both `/AI/GitHub/Android` (`GIN-APP/`) and `/AI/GitHub/Secret_Privat` (`Android/APK_Portal/GIN-APP`, `Android/APK_Portal/GIN-APP_Android`).
+- Renamed `Ultarix-Monitor` to `Work_Time_Stat` in `/AI/GitHub/Android` and removed all client-specific references (`ULTARIX s.r.o.`, `ultrarix.gincz.com`, internal software names).
+- Added clean English `README.md` descriptions with contact links for `Work_Time_Stat`, `GIN-Remote-Android`, `GIN-SMS-Backup`, and `GIN-Telegram-Bot`.
+- Updated `/AI/GitHub/Android/README.md` catalog and pushed both repositories (`Android` `17bf29c`, `Secret_Privat` `71399e5f`).
+
+## 2026-12-01 10:41 — Rename Public Repositories Locally
+- Renamed `/AI/GitHub/AI` -> `/AI/GitHub/AI-public` (`origin`: `git@github.com:GinCz/AI-public.git`).
+- Renamed `/AI/GitHub/RULES` -> `/AI/GitHub/AI-rules-public` (`origin`: `git@github.com:GinCz/AI-rules-public.git`).
+- Renamed `/AI/GitHub/Windows` -> `/AI/GitHub/Windows-public` (`origin`: `git@github.com:GinCz/Windows-public.git`), updated symlink `Windows -> Windows-public`.
+- Pending: Rename the 3 repositories in GitHub Settings (`AI` -> `AI-public`, `RULES` -> `AI-rules-public`, `Windows_scripts` -> `Windows-public`).
