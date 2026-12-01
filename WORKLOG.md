@@ -1,3 +1,13 @@
+## [2026-12-01 ~15:10] OpenCode: GitHub access connected and repositories synced (D:\AI)
+- **Контекст задачи:** Подключить агента OpenCode к GitHub для синхронизации репозиториев в D:\AI\GitHub\. Рабочая директория сессии перемещена на D:\AI\OpenCode\.
+- **Выполненные работы:**
+  1. Сессия OpenCode перемещена в D:\AI\OpenCode\ (рабочая папка агента).
+  2. Проверены git remotes: D:\AI\GitHub\AI -> https://github.com/GinCz/AI.git; D:\AI\GitHub\Secret_Privat -> https://ghp_***@github.com/GinCz/Secret_Privat.git (PAT в URL).
+  3. Выполнен git pull в обоих репозиториях — синхронизация с GitHub подтверждена (fast-forward).
+  4. Приняты правила из GinCz/AI-public/tree/main/rules (BASE_RULES.md v2026-11 v8.0 + Anti-Gravity директивы).
+  5. Создан D:\AI\OpenCode\WORKLOG.md с записью о перемещении сессии и принятых правилах.
+- **Статус:** GitHub доступ подключен, репозитории синхронизированы, агент готов к работе.
+
 ## [2026-11-30 10:23] GIN-Cinema: Обход блокировок РКН через Cloudflare Proxy CDN (cinema.gincz.com & kino.gincz.com)
 - **Контекст задачи:** Пользователи в РФ (Москва, провайдер АО «Альтаген» у Марии; Екатеринбург, МТС/Tele2 у Елизаветы) не могли открыть карточки и каталог кинотеатра из-за жесткой блокировки прямого IP сервера `Oracle-49` (`92.5.111.49`) на ТСПУ РКН. По согласованию с Владимиром реализован Вариант 3 — проксирование через распределенный CDN Cloudflare с оптимизацией против ТСПУ.
 - **Выполненные работы:**
