@@ -8646,3 +8646,8 @@ etkvm) для виртуализации KVM/OCI.
   - `Linux_Server_Public`: IPGuard/blacklist monitors, CrowdSec whitelist/configs, stat scripts (`servers_stat.sh`, `stat_all.sh`, `all_servers_stars.sh`), Samba repair scripts, backup scripts.
   - `Secret_Privat`: VPN configurations, `gin_sub_updater.py` / `gin_sub_updater_us.py` (VIP-SO38 / Transit-SO38 removed), `vpn_targets.json`, `servers_ip.conf`, SMB scripts, Oracle catcher lists, server inventory docs.
   - `AI`: rules definitions, server maps, and `infrastructure.md`.
+## 2026-12-01 10:35 — Migration of GIN-Agent-AI & Personal AI Configs to AI_Privat
+- Moved `/AI/GitHub/BASE/.AI/GIN-Agent-AI` (`GO_IMPLEMENTATION_SPEC.md`, `PLAN.md`, `PROVIDERS_AND_AGENT_RESEARCH.md`) to `/AI/GitHub/AI_Privat/GIN-Agent-AI/` and pushed deletion to `GinCz/BASE`.
+- Initialized `/AI/GitHub/AI_Privat` (`origin: git@github.com:GinCz/AI_Privat.git`) with personal rules (`02_ANTIGRAVITY_RULES.md`, `GEMINI.md`, `Antigravity/`) and personal skills (`/AI/.agents/skills/*`).
+- Universal rules (`AGENTS.md`, `BASE_RULES.md`, `01_BASE_RULES.md`) remain in public `GinCz/AI`.
+- Pending: Create empty private repo `GinCz/AI_Privat` on GitHub and run `git -C /AI/GitHub/AI_Privat push -u origin main`.
