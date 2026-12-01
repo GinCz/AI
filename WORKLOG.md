@@ -8719,3 +8719,19 @@ etkvm) для виртуализации KVM/OCI.
 
 ## 2026-12-01 11:13 — Deleted Archived Duplicate Repos on GitHub
 - Deleted archived duplicate repositories from GitHub (`204 No Content`): `GinCz/GIN-Chat`, `GinCz/GIN-PDF-RW` (now inside `GinCz/Windows_Public`), and `GinCz/WordPress-plugins` (now inside `GinCz/WordPress-public`).
+
+## [2026-12-01 ~16:50] OpenCode: Android device inquiry — DOOGEE X3 (S260C1ZS67024425)
+- **Контекст задачи:** Подключение к телефону Владимира через USB (ADB), сбор системной информации и списка установленных приложений, проверка состояния оптимизации.
+- **Устройство:** DOOGEE X3, Android 5.1 (Lollipop, SDK 22, build LMY47I), CPU armeabi-v7a, RAM ~1 GB, экран 480x854 @240 dpi, серийник S260C1ZS67024425.
+- **Выполнено:**
+  1. ADB не был установлен на хосте — скачаны официальные platform-tools от Google (https://dl.google.com/android/repository/platform-tools-latest-windows.zip) в D:\AI\OpenCode\temp\platform-tools\, извлечён adb.exe.
+  2. ADB-сервер запущен, устройство авторизовано (state: device), не требует подтверждения на телефоне.
+  3. Собраны системные свойства (getprop), дисплей, память, батарея, полный список пакетов (pm list packages -f и -3).
+  4. **Всего пакетов: 90, пользовательских: 7.** Пользовательские: com.gincz.smsbackup, com.gincz.telegrambot, com.gincz.remote, com.gincz.familyguard.child, com.cybercat.acbridge, com.speedsoftware.explorer, cz.mobilecity.
+  5. **Подтверждено и зафиксировано:** Google Play Services (com.google.android.gms) и Play Store (com.android.vending) УДАЛЕНы с устройства. Аккаунт Google УДАЛЁН (dumpsys account пуст, default_user = null). Телефон уже проходил очистку/оптимизацию ранее (несколько раз), поэтому на текущий момент дополнительное удаление не требуется — оставшиеся приложения малы и не нагружают систему.
+  6. Рекомендации при необходимости further ускорения: отключение анимаций (window_animation_scale, 	ransition_animation_scale, nimator_duration_scale = 0), pm disable-user для ненужных системных приложений. На данный момент telefono оставлен без изменений.
+  7. Внутренние имена пакетов com.gincz.* относятся к проектам Владимира (GinCz).
+- **Кодировка:** все выводы в консоль Windows в UTF-8 (chcp 65001, $OutputEncoding = [System.Text.UTF8Encoding]::new()).
+- **Артефакты:** D:\AI\OpenCode\temp\android_report.txt, D:\AI\OpenCode\temp\gather_android_info.ps1, D:\AI\OpenCode\WORKLOG.md.
+- **Статус:** отчёт добавлен в WORKLOG.md репозитория AI для доступа другими агентами.
+
