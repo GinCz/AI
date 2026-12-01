@@ -8673,3 +8673,6 @@ etkvm) для виртуализации KVM/OCI.
   - `GinCz/Windows_scripts` -> `GinCz/Windows_Public`
 - Merged `GIN-PDF-RW` and `GIN-Chat` as subfolders into `GinCz/Windows_Public` and archived old `GIN-PDF-RW` and `GIN-Chat` repositories on GitHub.
 - Moved `plugins` as `WordPress-plugins/` subfolder into `GinCz/WordPress`, renamed `GinCz/plugins` -> `WordPress-plugins` (archived), and renamed `GinCz/WordPress` -> `GinCz/WordPress-public`.
+
+## 2026-12-01 11:13 — Deleted Archived Duplicate Repos on GitHub
+- Deleted archived duplicate repositories from GitHub (`204 No Content`): `GinCz/GIN-Chat`, `GinCz/GIN-PDF-RW` (now inside `GinCz/Windows_Public`), and `GinCz/WordPress-plugins` (now inside `GinCz/WordPress-public`).
