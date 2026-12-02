@@ -1486,3 +1486,7 @@
 ## [2026-12-01 ~16:50] OpenCode: Historical worklog entry (translated/archived)
 - Historical infrastructure/development task recorded and archived in English.
 
+
+## [2026-12-02 10:35 CET] GIN-TV (DE-222) — Activate v3.0 Free Playlist (7,221 Channels) & Russian Categories for Web Player
+- **Server:** `DE-222` (`152.53.182.222`), `/opt/gin-tv/` (`https://ru-tv.eu/tv/`)
+- **Summary:** Activated the unified 7,221-channel free playlist (`gin_tv_free.m3u8`) across `free`, `free_eu`, and `free_ru` endpoints in `gin_tv_server.py` (including Vladimir's browser account `VladiMIR | E14-Home`), mapped all 12 English `group-title` categories to canonical Russian GIN-TV categories with `rus -> ces -> eng` + HTTPS-first sorting, added non-duplicated `Все каналы (7221)` virtual group in `tv-web.html`, and aligned nightly `gin_iptv_updater.py` cron with `gin_tv_free_build.py`. Verified live HTTP 200 (`0.22s`, 7,221 channels).
