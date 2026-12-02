@@ -1502,3 +1502,9 @@
   2. Backed up old 37.3 GB `ImapMail` cache to `C:\Users\Ludmila\Thunderbird_Backup_20261202_1302` and reset local IMAP cache for clean re-sync.
   3. Enabled `check_new_mail = true`, `use_idle = true`, `autosync_offline_stores = true`, `max_cached_connections = 5`, and `download_on_biff = true` in `prefs.js` (retaining `autosync_max_age_days = 70` on Yandex and `120` on Mail.ru).
   4. Launched Thunderbird cleanly in active interactive session `SID=1` (`Ludmila`); verified 4 running processes (`PID 72, 1060, 6704, 12260`), 7 established TLS IMAP `993` connections (`77.88.21.125` Yandex x5, `94.100.180.90` Mail.ru x2), and active folder indexing/body sync (`imap.mail.ru\INBOX.msf` 0.76 MB / 1300 msgs, `imap.yandex-1.com\INBOX.msf` 0.02 MB / 30 msgs, `imap.yandex-1.com\Drafts` 0.21 MB).
+
+## [2026-12-02 13:24] Anthropic API Key Registration & Master Build Server Documentation
+- **API Key Saved (`GIN_AI_Agent`):** Added Anthropic Claude API key (`https://platform.claude.com/settings/keys`) to `Secret_Privat/PASS_KEYS/README.md` (`section-ai-providers`) and to `AI_Privat/GIN-Agent-AI/config.yaml` + `configuration/config.yaml`.
+- **Build Server & Toolchain Documentation:**
+  - Updated `Secret_Privat/BUILD_MATRIX.md` with verified `DE-222` (`152.53.182.222`) toolchain (`go 1.22.2`, `x86_64-w64-mingw32-windres`, `makensis v3.09-4`, `node v18.19.1`, `JDK 17`, `/opt/android-sdk`, `mega-put`) and strict ban on installing build tools locally on Vladimir's Windows PC.
+  - Added `Build Server & Toolchain` sections to: `AI_Privat/GIN-Agent-AI/README.md`, `Secret_Privat/GIN-Agent/README.md`, `Secret_Privat/Android/README.md`, `Secret_Privat/Windows/GIN-NetScan/README.md`, `GIN-NetSpeed/README.md`, `GIN-Voice/README.md`, `GIN-Win-Optimizer/README.md`, `GIN-Dock/README.md`, `GIN-Dock-Wallpaper/README.md`, `GIN-Installer/README.md`, and `GIN-PDF-RW/README.md`.
