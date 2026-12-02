@@ -1490,3 +1490,15 @@
 ## [2026-12-02 10:35 CET] GIN-TV (DE-222) — Activate v3.0 Free Playlist (7,221 Channels) & Russian Categories for Web Player
 - **Server:** `DE-222` (`152.53.182.222`), `/opt/gin-tv/` (`https://ru-tv.eu/tv/`)
 - **Summary:** Activated the unified 7,221-channel free playlist (`gin_tv_free.m3u8`) across `free`, `free_eu`, and `free_ru` endpoints in `gin_tv_server.py` (including Vladimir's browser account `VladiMIR | E14-Home`), mapped all 12 English `group-title` categories to canonical Russian GIN-TV categories with `rus -> ces -> eng` + HTTPS-first sorting, added non-duplicated `Все каналы (7221)` virtual group in `tv-web.html`, and aligned nightly `gin_iptv_updater.py` cron with `gin_tv_free_build.py`. Verified live HTTP 200 (`0.22s`, 7,221 channels).
+
+## [2026-12-02 11:37] LUDMILA-PC (484-730-259): Thunderbird IMAP Sync Hang & Watchdog Root-Cause Fix
+- **Host / User:** `LUDMILA-PC` (GIN-PIN `484-730-259`, IP `79.139.215.55`, User `Ludmila`).
+- **Root Causes Identified:**
+  1. **Rogue Watchdog Task (`GIN-Mail-Sync-Watchdog`):** Scheduled task executing `C:\ProgramData\gin_mail_watchdog.ps1` forcefully killed `thunderbird.exe` (`Stop-Process -Force`) every 5-6 minutes whenever `INBOX` file size remained static, corrupting `.msf` index files and preventing IMAP synchronization from completing.
+  2. **Disabled Auto-Sync & Restricted Connections (`user.js` / `prefs.js`):** Custom `user.js` forced `check_new_mail = false`, `use_idle = false`, and `max_cached_connections = 1` for both `ludmila.korogodskaya@yandex.ru` (`imap.yandex.com`) and `ludmilak@reklama-white.eu` (`imap.mail.ru`).
+  3. **Bloated 37.3 GB MBOX Cache:** Monolithic MBOX files (`imap.mail.ru\INBOX` 15.03 GB, `Отправленные` 9.31 GB with 0 MB `.msf`, `imap.yandex-1.com\INBOX` 7.93 GB, `Sent-1` 4.91 GB) stalled indexing and attachment downloads.
+- **Remediation & Verification:**
+  1. Removed scheduled task `GIN-Mail-Sync-Watchdog`, deleted `C:\ProgramData\gin_*` watchdog/log files, and removed `user.js`.
+  2. Backed up old 37.3 GB `ImapMail` cache to `C:\Users\Ludmila\Thunderbird_Backup_20261202_1302` and reset local IMAP cache for clean re-sync.
+  3. Enabled `check_new_mail = true`, `use_idle = true`, `autosync_offline_stores = true`, `max_cached_connections = 5`, and `download_on_biff = true` in `prefs.js` (retaining `autosync_max_age_days = 70` on Yandex and `120` on Mail.ru).
+  4. Launched Thunderbird cleanly in active interactive session `SID=1` (`Ludmila`); verified 4 running processes (`PID 72, 1060, 6704, 12260`), 7 established TLS IMAP `993` connections (`77.88.21.125` Yandex x5, `94.100.180.90` Mail.ru x2), and active folder indexing/body sync (`imap.mail.ru\INBOX.msf` 0.76 MB / 1300 msgs, `imap.yandex-1.com\INBOX.msf` 0.02 MB / 30 msgs, `imap.yandex-1.com\Drafts` 0.21 MB).
